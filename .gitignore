@@ -1,0 +1,23 @@
+# Secrets: real keys live in env/*.json, only the example is committed
+env/*
+!env/example.json
+.env
+*.keystore
+*.jks
+key.properties
+
+# Flutter / Dart
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+.packages
+.pub-cache/
+.pub/
+build/
+coverage/
+
+# IDE and OS
+.idea/
+*.iml
+.vscode/
+.DS_Store
