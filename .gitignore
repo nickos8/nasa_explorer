@@ -21,3 +21,23 @@ coverage/
 *.iml
 .vscode/
 .DS_Store
+
+# From the Flutter app template
+*.class
+*.log
+*.pyc
+*.swp
+.atom/
+.build/
+.buildlog/
+.history
+.svn/
+.swiftpm/
+migrate_working_dir/
+*.ipr
+*.iws
+app.*.symbols
+app.*.map.json
+/android/app/debug
+/android/app/profile
+/android/app/release

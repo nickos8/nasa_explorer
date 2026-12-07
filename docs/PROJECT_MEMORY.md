@@ -7,10 +7,10 @@
 **Last updated:** 2026-12-07
 **Repository:** `nickos8/nasa_explorer` (public)
 **Default branch:** `main` (no commits yet)
-**Latest verified commit:** none yet
+**Latest verified commit:** `54f51e3` Create Flutter project scaffold (owner's Windows clone, 2026-12-07: `flutter analyze` no issues; `flutter test` 1/1 passed)
 **Current stage:** Stage 0 — Project initialization (in progress)
-**Next exact task:** Owner runs `flutter --version` and `flutter doctor` on their machine and shares the output.
-**Working tree at checkpoint:** `main` holds only the AI kit (AGENTS.md, CLAUDE.md, docs/, .gitignore, env/example.json); no Flutter app yet
+**Next exact task:** Stage 1 Day 1, cycle 2: Dart diagnostic (plan in `docs/superpowers/plans/`, pending owner approval).
+**Working tree at checkpoint:** `main` holds the AI kit plus the default Flutter scaffold
 
 ## 1. Purpose
 
@@ -20,14 +20,14 @@ A Flutter app built on NASA Open APIs, used as the vehicle for the owner to mast
 
 | Layer | Technology | Responsibility |
 |---|---|---|
-| App | Flutter, Dart (versions TODO) | UI and app logic |
+| App | Flutter 3.50.0 stable, Dart (SDK `^3.14.0`) | UI and app logic |
 | HTTP | Dio | Calls to NASA APIs |
 | State (Stage 5+) | flutter_bloc, only when justified | App state |
 | Local storage (Stage 7+) | sqflite, only when justified | Favorites |
 | External APIs | NASA APOD (`https://api.nasa.gov/planetary/apod`) | Astronomy content |
 | Version control | Git and GitHub | History, backup, handoff |
 
-Environment notes: TODO (OS, shell, emulator or device). Setup on 2026-12-07 ran in a Claude cloud container, not on the owner's machine.
+Environment notes: Windows; Android toolchain and Chrome OK; Visual Studio missing (desktop builds not needed). Emulator/device TODO. AI framework setup on 2026-12-07 ran in a Claude cloud container.
 
 ## 3. Roadmap
 
@@ -45,11 +45,14 @@ Mark a stage `[x]` only after it is verified. Add the commit hash in section 4. 
 
 ## 4. Verified checkpoints
 
-_None yet._
+### Stage 0 — Scaffold (partial: AI tooling on owner's machine not yet verified)
+- Commits: `911a0c6` Add AI handoff kit; `54f51e3` Create Flutter project scaffold
+- Verified by: owner ran `flutter analyze` (No issues found) and `flutter test` (+1: All tests passed) in their local clone on Windows, 2026-12-07
+- Notes: stock Flutter 3.50 template; Material from the `material_ui` package
 
 ## 5. Current working-tree state
 
-First commit on `main` adds the AI kit only (2026-12-07). Next: owner clones and runs `flutter create --project-name nasa_explorer .` in the clone. Local state on the owner's machine unknown.
+`911a0c6` AI kit, `54f51e3` Flutter scaffold (2026-12-07). Reviewed from GitHub: kit unchanged, scaffold is the stock template, no secrets or foreign code. Local state on the owner's machine not inspected.
 
 ## 6. Known issues and open questions
 

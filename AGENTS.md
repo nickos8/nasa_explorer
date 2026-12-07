@@ -97,9 +97,9 @@ Remote: `https://github.com/nickos8/nasa_explorer` (public, default branch `main
 
 Stack: Dart, Flutter, Dio (HTTP), NASA Open APIs, flutter_test. Later stages only when justified: flutter_bloc, sqflite.
 
-Structure: TODO, record after `flutter create`. Start with the default `lib/main.dart` and add folders only when a file needs a home.
+Structure: default `flutter create` scaffold (Flutter 3.50 template: `lib/main.dart`, `test/widget_test.dart`, platform folders). Material widgets come from the `material_ui` package (`import 'package:material_ui/material_ui.dart';`), not `package:flutter/material.dart`; older tutorials use the old import. Add folders only when a file needs a home.
 
-Tool notes: TODO (OS, shell, Flutter/Dart versions from `flutter --version`, target device or emulator)
+Tool notes: Windows; Flutter 3.50.0 stable (reported 2026-12-07); Dart SDK constraint `^3.14.0` (exact Dart version TODO from `flutter --version`); Android toolchain and Chrome OK; Visual Studio missing, so no Windows desktop builds (not needed). Windows 11, PowerShell 5.1, VS Code.
 
 Verification commands:
 
