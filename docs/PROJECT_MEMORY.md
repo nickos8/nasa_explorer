@@ -10,8 +10,8 @@
 **Source of truth:** the Windows copy `C:\Users\BCE-IT\repos\nasa_explorer` (WSL path `/mnt/c/Users/BCE-IT/repos/nasa_explorer`). Run Flutter and Git there; the separate WSL clone was removed 2026-12-09.
 **Latest verified state:** 2026-12-09, Windows copy: `dart format` clean, `flutter analyze` no issues, `flutter test` 3/3 passed (`widget_test.dart`, two planet tests). Commit hash: see `git log`.
 **Current stage:** Stage 1 — Core Dart (in progress); Stage 0 open item: Portable AI Instructions skill not installed
-**Next exact task:** Stage 1 lesson: `List` and `Map` (`Map<String, dynamic>` as the shape of JSON), practised by turning planet data into `Planet` objects in a test the owner writes.
-**Working tree at checkpoint:** `main` clean after the async-exercise commit; push state: check `git status -sb`
+**Next exact task:** Stage 1: create a `Planet` from a `Map` (`Planet(name: json['name']!, nickname: json['nickname'])`) in a test the owner writes; `List` and `Map` basics are done.
+**Working tree at checkpoint:** `main` clean after the map-exercise commit; push state: check `git status -sb`
 
 ## 1. Purpose
 
@@ -61,9 +61,13 @@ Mark a stage `[x]` only after it is verified. Add the commit hash in section 4. 
 - Verified by: `dart format` clean, `flutter analyze` (No issues found), `flutter test` (+3: All tests passed); the owner broke each test on purpose and read the failures
 - Notes: written by the owner from a fill-in-the-blank template, with review of two compiler errors
 
+### Stage 1 — List and Map (owner-written map test)
+- Commit: map-exercise checkpoint (2026-12-09), adds the test `a map finds a value by its key` to `test/planet_test.dart`
+- Verified by: `dart format` clean, `flutter analyze` (No issues found), `flutter test` (+4: All tests passed)
+
 ## 5. Current working-tree state
 
-Windows copy, 2026-12-09: `main` clean after the async-exercise commit; `a176dd9` is on GitHub, later commits only after the owner pushes. Only `env/example.json` exists in `env/`.
+Windows copy, 2026-12-09: `main` clean after the map-exercise commit; `a176dd9` is on GitHub, later commits only after the owner pushes. Only `env/example.json` exists in `env/`.
 
 ## 6. Known issues and open questions
 

@@ -26,4 +26,13 @@ void main() {
     expect(mars.name, 'Mars');
     expect(mars.nickname, 'the Red Planet');
   });
+
+  test('a map finds a value by its key', () {
+    final Map<String, String> mars = {
+      'name': 'Mars',
+      'nickname': 'the Red Planet',
+    };
+
+    expect(mars['nickname'], 'the Red Planet');
+  });
 }
