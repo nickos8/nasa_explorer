@@ -8,10 +8,10 @@
 **Repository:** `nickos8/nasa_explorer` (public)
 **Default branch:** `main`
 **Source of truth:** the Windows copy `C:\Users\BCE-IT\repos\nasa_explorer` (WSL path `/mnt/c/Users/BCE-IT/repos/nasa_explorer`). Run Flutter and Git there; the separate WSL clone was removed 2026-12-09.
-**Latest verified state:** Stage 1 checkpoint (2026-12-09, Windows copy): `flutter analyze` no issues; `flutter test` passes (`widget_test.dart`, `planet_test.dart`). Commit hash: see `git log`.
+**Latest verified state:** 2026-12-09, Windows copy: `dart format` clean, `flutter analyze` no issues, `flutter test` 3/3 passed (`widget_test.dart`, two planet tests). Commit hash: see `git log`.
 **Current stage:** Stage 1 — Core Dart (in progress); Stage 0 open item: Portable AI Instructions skill not installed
-**Next exact task:** Owner writes the next Stage 1 exercise in `test/` by themselves: a test using a `Future`/`async` function with the `Planet` class (applies async/await, currently Practicing).
-**Working tree at checkpoint:** `main` clean after the Stage 1 checkpoint commit; not pushed
+**Next exact task:** Stage 1 lesson: `List` and `Map` (`Map<String, dynamic>` as the shape of JSON), practised by turning planet data into `Planet` objects in a test the owner writes.
+**Working tree at checkpoint:** `main` clean after the async-exercise commit; push state: check `git status -sb`
 
 ## 1. Purpose
 
@@ -56,9 +56,14 @@ Mark a stage `[x]` only after it is verified. Add the commit hash in section 4. 
 - Verified by: `dart format` (0 changed), `flutter analyze` (No issues found), `flutter test test\planet_test.dart` (+1 passed, run by Claude and by the owner); a deliberate-failure demo showed the test catches a non-null nickname
 - Notes: the exercise was written by Claude at the owner's request and reviewed by the owner; knowledge-check results are in `docs/LEARNING_LOG.md`
 
+### Stage 1 — Async exercise (owner-written)
+- Commit: async-exercise checkpoint (2026-12-09), adds `fetchMars()` and an async test to `test/planet_test.dart`
+- Verified by: `dart format` clean, `flutter analyze` (No issues found), `flutter test` (+3: All tests passed); the owner broke each test on purpose and read the failures
+- Notes: written by the owner from a fill-in-the-blank template, with review of two compiler errors
+
 ## 5. Current working-tree state
 
-Windows copy, 2026-12-09: `main` clean after the Stage 1 checkpoint commit, one commit ahead of `origin/main` until pushed. Only `env/example.json` exists in `env/`.
+Windows copy, 2026-12-09: `main` clean after the async-exercise commit; `a176dd9` is on GitHub, later commits only after the owner pushes. Only `env/example.json` exists in `env/`.
 
 ## 6. Known issues and open questions
 

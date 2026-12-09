@@ -7,11 +7,23 @@ class Planet {
   final String? nickname;
 }
 
+Future<Planet> fetchMars() async {
+  await Future.delayed(Duration(milliseconds: 100));
+  return Planet(name: 'Mars', nickname: 'the Red Planet');
+}
+
 void main() {
   test('Neptune has no nickname', () {
     final neptune = Planet(name: 'Neptune');
 
     expect(neptune.name, 'Neptune');
     expect(neptune.nickname, isNull);
+  });
+
+  test('fetchMars returns Mars with a nickname', () async {
+    final mars = await fetchMars();
+
+    expect(mars.name, 'Mars');
+    expect(mars.nickname, 'the Red Planet');
   });
 }

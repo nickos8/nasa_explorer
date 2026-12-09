@@ -33,15 +33,20 @@ These are starting comparisons, to be checked during lessons. Each one breaks do
 |---|---|---|
 | Named parameters (`{}`, `required`, optional named = nullable or default) | Can Explain | Explained why an optional field needs `?`; wrote `Planet(name: 'Neptune')` |
 | Nullable types (`String?`) | Practicing | Explained `?` allows null; corrected below |
-| Future, async/await, `.then` | Practicing | Predicted `A, B, Mars` and explained that `.then` does not wait |
+| Future, async/await, `.then` | Practicing | Predicted `A, B, Mars` and explained that `.then` does not wait; filled in `async`/`await` correctly in an async test (guided) |
+| Reading test failures (Expected vs Actual, line number) | Can Apply | Broke both planet tests on purpose, read the output, fixed them |
+| Reading compiler errors (`file:line:column`) | Practicing | Fixed a missing `)` and a test placed outside `main()` from the error messages (guided) |
 
 ## Corrected misconceptions
 
 - "`?` means null cannot cause an error" → `?` allows null and moves the error to compile time: Dart forces null to be handled before use.
+- Wrote types and `=` when calling a constructor (`string name='mars'`), then two calls for one object → a call uses `name: value` only, all arguments inside one `Planet(...)`.
+- Ran `flutter test` expecting it to format, and `flutter run` on a test file → `dart format` formats, `flutter test` runs tests, `flutter run` launches the app.
 
 ## Needs reinforcement
 
-- Future, async/await: new at the Stage 1 knowledge check (2026-12-09); explained once, not yet applied in code.
+- Future, async/await: applied once with fill-in-the-blank guidance; next, write an async function and test without a template.
+- Formatting vs analysis vs tests: just introduced (2026-12-09).
 
 ## Concepts to learn by stage
 
