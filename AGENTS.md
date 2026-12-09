@@ -91,7 +91,7 @@ When the assistant cannot access the user's computer, provide exact commands for
 
 Project name: `nasa_explorer` (approved 2026-12-07)
 
-Repository root: TODO (local path on the owner's machine)
+Repository root: `C:\Users\BCE-IT\repos\nasa_explorer` (the only local copy; source of truth since 2026-12-09)
 
 Remote: `https://github.com/nickos8/nasa_explorer` (public, default branch `main`, empty as of 2026-12-07)
 
@@ -99,7 +99,7 @@ Stack: Dart, Flutter, Dio (HTTP), NASA Open APIs, flutter_test. Later stages onl
 
 Structure: default `flutter create` scaffold (Flutter 3.50 template: `lib/main.dart`, `test/widget_test.dart`, platform folders). Material widgets come from the `material_ui` package (`import 'package:material_ui/material_ui.dart';`), not `package:flutter/material.dart`; older tutorials use the old import. Add folders only when a file needs a home.
 
-Tool notes: Windows; Flutter 3.50.0 stable (reported 2026-12-07); Dart SDK constraint `^3.14.0` (exact Dart version TODO from `flutter --version`); Android toolchain and Chrome OK; Visual Studio missing, so no Windows desktop builds (not needed). Windows 11, PowerShell 5.1, VS Code.
+Tool notes: Windows; Flutter 3.50.0 stable (reported 2026-12-07); Dart SDK constraint `^3.14.0` (Dart 3.14.0, from `flutter --version` 2026-12-09); Android toolchain and Chrome OK; Visual Studio missing, so no Windows desktop builds (not needed). Windows 11, PowerShell 5.1, VS Code.
 
 Verification commands:
 

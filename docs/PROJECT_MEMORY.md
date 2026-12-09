@@ -4,13 +4,14 @@
 >
 > Future assistant: read `AGENTS.md` and every document it references before changing the project. Inspect the working tree and tests because GitHub cannot contain uncommitted local work. Never document secrets.
 
-**Last updated:** 2026-12-07
+**Last updated:** 2026-12-09
 **Repository:** `nickos8/nasa_explorer` (public)
-**Default branch:** `main` (no commits yet)
-**Latest verified commit:** `54f51e3` Create Flutter project scaffold (owner's Windows clone, 2026-12-07: `flutter analyze` no issues; `flutter test` 1/1 passed)
-**Current stage:** Stage 0 — Project initialization (in progress)
-**Next exact task:** Stage 1 Day 1, cycle 2: Dart diagnostic (plan in `docs/superpowers/plans/`, pending owner approval).
-**Working tree at checkpoint:** `main` holds the AI kit plus the default Flutter scaffold
+**Default branch:** `main`
+**Source of truth:** the Windows copy `C:\Users\BCE-IT\repos\nasa_explorer` (WSL path `/mnt/c/Users/BCE-IT/repos/nasa_explorer`). Run Flutter and Git there; the separate WSL clone was removed 2026-12-09.
+**Latest verified state:** Stage 1 checkpoint (2026-12-09, Windows copy): `flutter analyze` no issues; `flutter test` passes (`widget_test.dart`, `planet_test.dart`). Commit hash: see `git log`.
+**Current stage:** Stage 1 — Core Dart (in progress); Stage 0 open item: Portable AI Instructions skill not installed
+**Next exact task:** Owner writes the next Stage 1 exercise in `test/` by themselves: a test using a `Future`/`async` function with the `Planet` class (applies async/await, currently Practicing).
+**Working tree at checkpoint:** `main` clean after the Stage 1 checkpoint commit; not pushed
 
 ## 1. Purpose
 
@@ -20,14 +21,14 @@ A Flutter app built on NASA Open APIs, used as the vehicle for the owner to mast
 
 | Layer | Technology | Responsibility |
 |---|---|---|
-| App | Flutter 3.50.0 stable, Dart (SDK `^3.14.0`) | UI and app logic |
+| App | Flutter 3.50.0 stable, Dart 3.14.0 (SDK `^3.14.0`) | UI and app logic |
 | HTTP | Dio | Calls to NASA APIs |
 | State (Stage 5+) | flutter_bloc, only when justified | App state |
 | Local storage (Stage 7+) | sqflite, only when justified | Favorites |
 | External APIs | NASA APOD (`https://api.nasa.gov/planetary/apod`) | Astronomy content |
 | Version control | Git and GitHub | History, backup, handoff |
 
-Environment notes: Windows; Android toolchain and Chrome OK; Visual Studio missing (desktop builds not needed). Emulator/device TODO. AI framework setup on 2026-12-07 ran in a Claude cloud container.
+Environment notes: Windows; Android toolchain and Chrome OK; Visual Studio missing (desktop builds not needed). Emulator/device TODO. AI framework setup on 2026-12-07 ran in a Claude cloud container. Claude Code runs in WSL: the Windows Flutter cannot run on WSL paths (CRLF scripts, UNC paths), but runs from WSL via `cmd.exe /c "cd /d C:\Users\BCE-IT\repos\nasa_explorer && flutter test"`. From WSL, run Git on the Windows copy with `-c core.autocrlf=true`, or every file shows as modified.
 
 ## 3. Roadmap
 
@@ -50,13 +51,18 @@ Mark a stage `[x]` only after it is verified. Add the commit hash in section 4. 
 - Verified by: owner ran `flutter analyze` (No issues found) and `flutter test` (+1: All tests passed) in their local clone on Windows, 2026-12-07
 - Notes: stock Flutter 3.50 template; Material from the `material_ui` package
 
+### Stage 1 — Knowledge check and first exercise (in progress)
+- Commit: Stage 1 checkpoint (2026-12-09), adds `test/planet_test.dart` (`Planet` class, named and nullable parameters)
+- Verified by: `dart format` (0 changed), `flutter analyze` (No issues found), `flutter test test\planet_test.dart` (+1 passed, run by Claude and by the owner); a deliberate-failure demo showed the test catches a non-null nickname
+- Notes: the exercise was written by Claude at the owner's request and reviewed by the owner; knowledge-check results are in `docs/LEARNING_LOG.md`
+
 ## 5. Current working-tree state
 
-`911a0c6` AI kit, `54f51e3` Flutter scaffold (2026-12-07). Reviewed from GitHub: kit unchanged, scaffold is the stock template, no secrets or foreign code. Local state on the owner's machine not inspected.
+Windows copy, 2026-12-09: `main` clean after the Stage 1 checkpoint commit, one commit ahead of `origin/main` until pushed. Only `env/example.json` exists in `env/`.
 
 ## 6. Known issues and open questions
 
 - APOD backend changed: the `nasa/apod-api` README (read 2026-12-07) says the service now forwards to a WordPress endpoint and documents new fields (`post_id`, `permalink`, `basic_html`). Fetch a live response before designing the model.
 - NASA API rate limits not verified from a primary source yet.
-- Feature spec for the first screen not confirmed.
+- Feature spec for the first screen not confirmed. The owner prefers planets over APOD for lesson examples (2026-12-09); whether the app's first feature changes to planets is open, and a NASA planets data source has not been checked.
 - Repository is public: `LEARNING_LOG.md` holds concepts and status only.

@@ -29,15 +29,19 @@ These are starting comparisons, to be checked during lessons. Each one breaks do
 
 ## Confirmed foundations
 
-_None yet. Add a concept only after the owner explains it correctly in their own words._
+| Concept | Status | Evidence (2026-12-09) |
+|---|---|---|
+| Named parameters (`{}`, `required`, optional named = nullable or default) | Can Explain | Explained why an optional field needs `?`; wrote `Planet(name: 'Neptune')` |
+| Nullable types (`String?`) | Practicing | Explained `?` allows null; corrected below |
+| Future, async/await, `.then` | Practicing | Predicted `A, B, Mars` and explained that `.then` does not wait |
 
 ## Corrected misconceptions
 
-_None yet._
+- "`?` means null cannot cause an error" → `?` allows null and moves the error to compile time: Dart forces null to be handled before use.
 
 ## Needs reinforcement
 
-_None yet._
+- Future, async/await: new at the Stage 1 knowledge check (2026-12-09); explained once, not yet applied in code.
 
 ## Concepts to learn by stage
 
