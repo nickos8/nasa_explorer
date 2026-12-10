@@ -47,3 +47,15 @@
 **Tradeoff / known concern:** The key is still extractable from the built app. Acceptable for a free, rate-limited NASA key; not acceptable for a sensitive key, which would need a backend proxy.
 
 **Revisit when:** the app is published or uses a paid or sensitive key.
+
+**Update 2026-12-10:** the APOD feed chosen below needs no key, so no key is used for now. The `NASA_API_KEY` setup in `AGENTS.md` and `env/example.json` stays until a feature needs a key or the owner decides to remove it.
+
+### App feature: APOD with saved favorites (2026-12-10)
+
+**Decision:** The app shows Astronomy Picture of the Day entries from `https://science.nasa.gov/wp-json/wp/v2/apod-basic`. The user saves an entry to favorites (SQLite), views saved entries, edits a personal note on each, and deletes them. NASA's own text is never edited. Stage 2 shows one hard-coded APOD sample.
+
+**Reason:** Chosen by the owner. One flat JSON object per day, no API key, and real data worth saving gives Stage 7 a natural create/read/update/delete flow. Planets were considered (facts hard-coded, photos from the NASA Image Library) but saving hard-coded facts to SQLite has no purpose.
+
+**Tradeoff / known concern:** Checked live 2026-12-10: the feed returns the 25 most recent days, newest first; `explanation` and `credit` contain HTML; `media_type` can be `video` (3 of 25); `url` is the article page, the picture is `hdurl` (very large; `?w=1200` returns a 273 KB JPEG); the image host sends `access-control-allow-origin: *`. The old `api.nasa.gov/planetary/apod` endpoint timed out. The feed is undocumented, so its shape may change.
+
+**Revisit when:** the feed changes shape or stops responding.
