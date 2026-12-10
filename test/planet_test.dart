@@ -35,4 +35,23 @@ void main() {
 
     expect(mars['nickname'], 'the Red Planet');
   });
+  test('Planet is built from a map', () {
+    final Map<String, String> data = {
+      'name': 'Mars',
+      'nickname': 'the Red Planet',
+    };
+
+    final mars = Planet(name: data['name']!, nickname: data['nickname']);
+
+    expect(mars.name, 'Mars');
+    expect(mars.nickname, 'the Red Planet');
+  });
+
+  test('Planet from a map without a nickname', () {
+    final Map<String, String> data = {'name': 'Earth'};
+    final earth = Planet(name: data['name']!, nickname: data['nickname']);
+
+    expect(earth.name, 'Earth');
+    expect(earth.nickname, null);
+  });
 }

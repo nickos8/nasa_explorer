@@ -32,12 +32,15 @@ These are starting comparisons, to be checked during lessons. Each one breaks do
 | Concept | Status | Evidence (2026-12-09) |
 |---|---|---|
 | Named parameters (`{}`, `required`, optional named = nullable or default) | Can Explain | Explained why an optional field needs `?`; wrote `Planet(name: 'Neptune')` |
-| Nullable types (`String?`) | Practicing | Explained `?` allows null; corrected below |
+| Nullable types (`String?`) | Can Explain | 2026-12-10: explained that Dart rejects `.length` on `String?` at compile time because of the type, not the value; predicted compile/run results for `a.length` and `a?.length` |
 | Future, async/await, `.then` | Practicing | Predicted `A, B, Mars` and explained that `.then` does not wait; filled in `async`/`await` correctly in an async test (guided) |
+| A test can fail because the expectation is wrong, not the code | Practicing | Earth test expected `'Rocky planet'`, got `null`; corrected the expectation |
 | Reading test failures (Expected vs Actual, line number) | Can Apply | Broke both planet tests on purpose, read the output, fixed them |
 | `List` and index from 0 | Can Explain | Answered `planets[2]` is `'Earth'` because the index starts at 0 |
 | `Map` lookup by key (`map['key']`) | Practicing | Wrote `mars['nickname']` in a test after three attempts; explained a missing key gives `null` |
-| `!` (non-null assertion) | Practicing | Explained `earth['nickname']!` crashes; needed the correction that `!` causes the crash, not the missing key |
+| Map lookup type is `String?` even for `Map<String, String>` | Can Explain | "Dart can't know which key will be found, so it uses `String?` in advance, the safest thing" (wording fix: the result is null, not the key) |
+| `!` (non-null assertion) | Can Explain | 2026-12-10: "`a!.length` compiles because it turns the type into String, but it crashes when it runs because of the null value" (after two corrections) |
+| Missing map key passed to a `String?` parameter gives `null`, no crash | Can Explain | 2026-12-10: "X doesn't crash because the nickname slot is type `String?`, so null fits"; picked `data['nickname']!` as the crashing line |
 | Reading compiler errors (`file:line:column`) | Practicing | Fixed a missing `)` and a test placed outside `main()` from the error messages (guided) |
 
 ## Corrected misconceptions
@@ -47,13 +50,16 @@ These are starting comparisons, to be checked during lessons. Each one breaks do
 - Used `mars.nickname` on a `Map` → `.` reads a field of an object; `[' ']` reads a key of a map (unlike JavaScript, Dart does not mix them).
 - Put a practice map inside the `Planet` class → anything in a class belongs to every object; practice values go in a test.
 - "A missing key causes an error" → a lookup just returns `null` (its type is already `String?`); the error comes only when that value goes where a non-null `String` is required, or from `!`.
+- Wrote `String!` as a fix → `?` goes on types, `!` goes on values; there is no `String!` type (2026-12-10).
+- "Code with `!` does not compile" → `!` always passes the compiler; the null check moves to run time (2026-12-10).
 - Ran `flutter test` expecting it to format, and `flutter run` on a test file → `dart format` formats, `flutter test` runs tests, `flutter run` launches the app.
 
 ## Needs reinforcement
 
 - Future, async/await: applied once with fill-in-the-blank guidance; next, write an async function and test without a template.
 - Formatting vs analysis vs tests: just introduced (2026-12-09).
-- Building an object from a map (`Planet(name: json['name']!, ...)`): attempted once, owner did not know yet; reteach before Stage 3.
+- Building an object from a map: Mars test fixed by Claude at the owner's request (owner first typed literal values, so the map was unused; analyzer caught it). Earth test written and finished by the owner (2026-12-10), passing.
+- `var`, `final`, `const`: explained 2026-12-10; teach-back skipped by the owner's choice, so not yet checked. Ask the A/B/C/D prediction (reassign, change type, reassign `final`, `const DateTime.now()`) before Stage 2 uses `const` widgets.
 - Teaching note: a lesson that combined three new ideas did not land; one concept per step, with a plain-language analogy (the labelled-drawers cabinet), worked.
 
 ## Concepts to learn by stage
