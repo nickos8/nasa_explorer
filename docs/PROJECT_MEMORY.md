@@ -8,10 +8,10 @@
 **Repository:** `nickos8/nasa_explorer` (public)
 **Default branch:** `main`
 **Source of truth:** the Windows copy `C:\Users\BCE-IT\repos\nasa_explorer` (WSL path `/mnt/c/Users/BCE-IT/repos/nasa_explorer`). Run Flutter and Git there; the separate WSL clone was removed 2026-12-09.
-**Latest verified state:** 2026-12-10, Windows copy: `dart format` clean, `flutter analyze` no issues, `flutter test` 9/9 passed (`widget_test.dart`, five planet tests, three `Apod` tests). Commit hash: see `git log`.
-**Current stage:** Stage 2 — Core Flutter with static data (Task 1 of 4 done). Stages 0 and 1 complete. Portable AI Instructions 3.0.2 (proposed), installed at `~/.claude/skills/portable-ai-instructions/` from the unmerged `feat/skill-first-v3.0.2` branch, loaded and version-matched 2026-12-10
-**Next exact task:** Stage 2 Task 2 in `docs/superpowers/plans/2026-12-10-stage-2-apod-screen.md` (owner writes the failing `ApodScreen` widget tests).
-**Working tree at checkpoint:** `main` clean after the Stage 1 completion commit; push state: check `git status -sb`
+**Latest verified state:** 2026-12-10, Windows copy: `dart format` clean, `flutter analyze` no issues, `flutter test` 14/14 passed (`widget_test.dart`, five planet tests, three `Apod` tests, five `ApodScreen` tests). Commit hash: see `git log`.
+**Current stage:** Stage 2 — Core Flutter with static data (Tasks 1 and 2 of 4 done). Stages 0 and 1 complete. Portable AI Instructions 3.0.2 (proposed), installed at `~/.claude/skills/portable-ai-instructions/` from the unmerged `feat/skill-first-v3.0.2` branch, loaded and version-matched 2026-12-10
+**Next exact task:** (1) Owner teach-back on the picture/video `if ... else` and `errorBuilder` in `lib/apod_screen.dart` (written by Claude). (2) Stage 2 Task 3 in `docs/superpowers/plans/2026-12-10-stage-2-apod-screen.md`: start the app on `ApodScreen` and run it in Chrome.
+**Working tree at checkpoint:** `main` clean after the Task 2 commit; push state: check `git status -sb`
 
 ## 1. Purpose
 
@@ -23,7 +23,7 @@ A Flutter app built on NASA Open APIs, used as the vehicle for the owner to mast
 |---|---|---|
 | App | Flutter 3.50.0 stable, Dart 3.14.0 (SDK `^3.14.0`) | UI and app logic |
 | HTTP | Dio | Calls to NASA APIs |
-| State (Stage 5+) | flutter_bloc, only when justified | App state |
+| State (Stage 5+) | flutter_bloc (Bloc with events, as in pokemon_v2) | App state |
 | Local storage (Stage 7+) | sqflite, only when justified | Favorites |
 | External APIs | NASA APOD feed (`https://science.nasa.gov/wp-json/wp/v2/apod-basic`, no key) | Astronomy content |
 | Version control | Git and GitHub | History, backup, handoff |
@@ -39,8 +39,8 @@ Mark a stage `[x]` only after it is verified. Add the commit hash in section 4. 
 - [ ] **Stage 2 — Core Flutter with static data.** One APOD-style screen from a hard-coded sample. Verified by a widget test and running the app.
 - [ ] **Stage 3 — API integration.** Fetch the APOD feed with Dio, manual `fromJson`. Verified by a model unit test on a saved sample JSON and a manual run.
 - [ ] **Stage 4 — Loading, success, error, empty, retry.** With setState first. Verified by widget tests per state.
-- [ ] **Stage 5 — State management.** Refactor the working feature to a Cubit, then discuss BLoC. Verified by cubit tests and unchanged behavior.
-- [ ] **Stage 6 — Architecture.** Introduce data/domain/presentation layers only where a second feature or test need justifies them.
+- [ ] **Stage 5 — State management.** Refactor the working feature to Bloc with sealed events and states, modelled on pokemon_v2's `CollectionBloc`. Verified by bloc tests and unchanged behavior.
+- [ ] **Stage 6 — Architecture.** Move to the pokemon_v2 layout (target in `docs/DECISIONS.md`, 2026-12-10): data/domain/presentation, repository interfaces returning `Either`, fake repositories in tests.
 - [ ] **Stage 7 — Persistence.** Favorites with sqflite: save an APOD, list saved entries, edit a personal note, delete.
 - [ ] **Stage 8 — Production readiness.** Tests, error handling, security review, performance, final architecture review.
 
@@ -65,6 +65,11 @@ Mark a stage `[x]` only after it is verified. Add the commit hash in section 4. 
 ### Stage 1 — List and Map (owner-written map test)
 - Commit: map-exercise checkpoint (2026-12-09), adds the test `a map finds a value by its key` to `test/planet_test.dart`
 - Verified by: `dart format` clean, `flutter analyze` (No issues found), `flutter test` (+4: All tests passed)
+
+### Stage 2 — Task 2: `ApodScreen` shows one entry
+- Commit: Task 2 (2026-12-10), adds `lib/apod_screen.dart` and `test/apod_screen_test.dart`, plus the pokemon_v2 architecture decision
+- Verified by: `dart format` (0 changed), `flutter analyze` (No issues found), `flutter test` (+14: All tests passed), run by Claude
+- Notes: tests typed by the owner; title, date, credit, explanation, `SingleChildScrollView` and `Padding` written by the owner (closing brackets fixed by Claude); picture/video branch and `errorBuilder` written by Claude at the owner's request (low energy, end of day) and explained afterwards. Plan Step 5 (owner breaks a test on purpose) skipped.
 
 ### Stage 2 — Task 1: `Apod` class and samples
 - Commit: Task 1 (2026-12-10), adds `lib/apod.dart`, `lib/sample_apods.dart`, `test/apod_test.dart`, the Stage 2 plan and the APOD decision

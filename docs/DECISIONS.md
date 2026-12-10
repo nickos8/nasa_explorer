@@ -59,3 +59,31 @@
 **Tradeoff / known concern:** Checked live 2026-12-10: the feed returns the 25 most recent days, newest first; `explanation` and `credit` contain HTML; `media_type` can be `video` (3 of 25); `url` is the article page, the picture is `hdurl` (very large; `?w=1200` returns a 273 KB JPEG); the image host sends `access-control-allow-origin: *`. The old `api.nasa.gov/planetary/apod` endpoint timed out. The feed is undocumented, so its shape may change.
 
 **Revisit when:** the feed changes shape or stops responding.
+
+### Target architecture: follow pokemon_v2, Bloc instead of Cubit (2026-12-10)
+
+**Decision:** The finished app follows the architecture of the owner's `nickos8/pokemon_v2` (`main` checked 2026-12-10): one feature folder `lib/features/apod/` with `domain/` (entities, repository interfaces, use cases), `data/` (datasources, models, repository implementations) and `presentation/` (`bloc/` with separate event, state and bloc files, `pages/`, `widgets/`), plus `lib/core/` (`di/`, `theme/`, `utils/`) and `test/fakes/` with fake repositories. State management uses Bloc with sealed event classes, not Cubit. Planned blocs: `FeedBloc` (like `SearchBloc`) and `FavoritesBloc` (like `CollectionBloc`). Repository interfaces return `Either<Failure, T>`.
+
+Target layout:
+
+```text
+lib/core/di/            injection.dart, network_module.dart, storage_module.dart
+lib/core/theme/         app_theme.dart
+lib/core/utils/         html_to_text.dart
+lib/features/apod/domain/entities/       apod.dart
+lib/features/apod/domain/repositories/   apod_repository.dart, favorites_repository.dart
+lib/features/apod/domain/usecases/       get_recent_apods.dart, favorites_usecases.dart
+lib/features/apod/data/datasources/      apod_remote_data_source.dart, favorites_database.dart, favorites_local_data_source.dart
+lib/features/apod/data/models/           apod_model.dart, favorite_row.dart
+lib/features/apod/data/repositories/     apod_repository_impl.dart, favorites_repository_impl.dart
+lib/features/apod/presentation/bloc/     feed_bloc/event/state, favorites_bloc/event/state
+lib/features/apod/presentation/pages/    home_page.dart (Feed | Favorites)
+lib/features/apod/presentation/widgets/  feed_widget, apod_list_tile, apod_detail_widget, favorites_widget, favorite_tile, edit_note_dialog
+test/fixtures/apod_feed_sample.json, test/fakes/, test/features/apod/{data,domain,presentation}/, flow tests
+```
+
+**Reason:** Chosen by the owner. pokemon_v2 is the same kind of app (remote search plus a local SQLite collection with update and delete), so its structure maps one to one.
+
+**Tradeoff / known concern:** pokemon_v2 also uses code generation (`freezed`, `json_serializable`, `injectable`/`get_it`) and `dartz`. Here each is written by hand first (manual `fromJson`, manual dependency wiring) and a library is added only after the owner has felt the problem it solves. Full use cases may add files without logic in an app this size; Stage 6 may drop them.
+
+**Revisit when:** Stage 6 starts, or a stage shows a layer adds no value.

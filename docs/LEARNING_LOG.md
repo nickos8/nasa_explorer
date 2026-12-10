@@ -60,6 +60,7 @@ These are starting comparisons, to be checked during lessons. Each one breaks do
 - Future, async/await: applied once with fill-in-the-blank guidance; next, write an async function and test without a template.
 - Formatting vs analysis vs tests: just introduced (2026-12-09).
 - Building an object from a map: Mars test fixed by Claude at the owner's request (owner first typed literal values, so the map was unused; analyzer caught it). Earth test written and finished by the owner (2026-12-10), passing.
+- Task 2 (2026-12-10), applied with guidance: `StatelessWidget` and `build`, `Text` wraps a `String` (fixed `title: 'NASA Explorer'` from the error), collection `if`, a local variable to promote `apod.credit` (saw the `String?` error first), `SingleChildScrollView` + `Padding`, matching brackets (needed help). Not yet checked: `if ... else` in a list, `&&`, `Image.network` and `errorBuilder` (written by Claude, explained only).
 - `const` constructor with `final` fields (why both): explained 2026-12-10 with the `Apod` class; not yet checked by teach-back.
 - Editor saves: three times on 2026-12-10 a file on disk did not match the editor (unsaved, or an old tab saved over a fix). Suggested Auto Save; check the file on disk when a fix seems to have no effect.
 - `var`, `final`, `const`: explained 2026-12-10; teach-back skipped by the owner's choice, so not yet checked. Ask the A/B/C/D prediction (reassign, change type, reassign `final`, `const DateTime.now()`) before Stage 2 uses `const` widgets.
