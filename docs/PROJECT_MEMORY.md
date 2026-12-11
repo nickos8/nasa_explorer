@@ -11,6 +11,15 @@
 **Latest verified state:** 2026-12-10, Windows copy: `dart format` clean, `flutter analyze` no issues, `flutter test` 14/14 passed (`widget_test.dart`, five planet tests, three `Apod` tests, five `ApodScreen` tests). Commit hash: see `git log`.
 **Current stage:** Stage 2 — Core Flutter with static data (Tasks 1 and 2 of 4 done). Stages 0 and 1 complete. Portable AI Instructions 3.0.2 (proposed), installed at `~/.claude/skills/portable-ai-instructions/` from the unmerged `feat/skill-first-v3.0.2` branch, loaded and version-matched 2026-12-10
 **Next exact task:** (1) Owner teach-back on the picture/video `if ... else` and `errorBuilder` in `lib/apod_screen.dart` (written by Claude). (2) Stage 2 Task 3 in `docs/superpowers/plans/2026-12-10-stage-2-apod-screen.md`: start the app on `ApodScreen` and run it in Chrome.
+
+**Weekend schedule (agreed 2026-12-11):** two sessions a day, 2 to 3 hours apart. Each starts with a 5-minute recall of the previous session and ends with commit and push. If energy is low, swap the session for light review or skip it.
+
+| Day | Session | Time | Goal |
+|---|---|---|---|
+| Sat 2026-12-12 | 1 | 9:00-10:30 am | Teach-back on the picture/video branch and `errorBuilder`; Stage 2 Task 3 (app opens on `ApodScreen`, run in Chrome) |
+| Sat 2026-12-12 | 2 | 2:00-3:00 pm | Stage 2 Task 4 (Read more / Show less, `StatefulWidget`, `setState`); close Stage 2 |
+| Sun 2026-12-13 | 3 | 9:00-10:00 am or after church | Stage 3 start: HTTP and JSON basics, save a real feed response as `test/fixtures/apod_feed_sample.json`, write the Stage 3 plan |
+| Sun 2026-12-13 | 4 | 2:00-3:00 pm | Owner writes `fromJson` with tests on the saved fixture |
 **Working tree at checkpoint:** `main` clean after the Task 2 commit; push state: check `git status -sb`
 
 ## 1. Purpose
