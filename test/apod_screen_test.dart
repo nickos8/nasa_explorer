@@ -65,4 +65,33 @@ void main() {
 
     expect(tester.takeException(), isNull);
   });
+
+  testWidgets('explanation starts short, Read more expands it', (tester) async {
+    await tester.pumpWidget(
+      const MaterialApp(home: ApodScreen(apod: sampleImageApod)),
+    );
+    Text explanation() =>
+        tester.widget<Text>(find.byKey(const Key('apod-explanation')));
+
+    expect(explanation().maxLines, 4);
+
+    await tester.tap(find.text('Read more'));
+    await tester.pump();
+
+    expect(explanation().maxLines, isNull);
+    expect(find.text('Show less'), findsOneWidget);
+  });
+
+  testWidgets('Show less returns to the short view', (tester) async {
+    await tester.pumpWidget(
+      const MaterialApp(home: ApodScreen(apod: sampleImageApod)),
+    );
+
+    await tester.tap(find.text('Read more'));
+    await tester.pump();
+    await tester.tap(find.text('Show less'));
+    await tester.pump();
+
+    expect(find.text('Read more'), findsOneWidget);
+  });
 }

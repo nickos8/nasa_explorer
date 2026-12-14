@@ -4,13 +4,13 @@
 >
 > Future assistant: read `AGENTS.md` and every document it references before changing the project. Inspect the working tree and tests because GitHub cannot contain uncommitted local work. Never document secrets.
 
-**Last updated:** 2026-12-10
+**Last updated:** 2026-12-14
 **Repository:** `nickos8/nasa_explorer` (public)
 **Default branch:** `main`
 **Source of truth:** the Windows copy `C:\Users\BCE-IT\repos\nasa_explorer` (WSL path `/mnt/c/Users/BCE-IT/repos/nasa_explorer`). Run Flutter and Git there; the separate WSL clone was removed 2026-12-09.
-**Latest verified state:** 2026-12-10, Windows copy: `dart format` clean, `flutter analyze` no issues, `flutter test` 14/14 passed (`widget_test.dart`, five planet tests, three `Apod` tests, five `ApodScreen` tests). Commit hash: see `git log`.
-**Current stage:** Stage 2 — Core Flutter with static data (Tasks 1 and 2 of 4 done). Stages 0 and 1 complete. Portable AI Instructions 3.0.2 (proposed), installed at `~/.claude/skills/portable-ai-instructions/` from the unmerged `feat/skill-first-v3.0.2` branch, loaded and version-matched 2026-12-10
-**Next exact task:** (1) Owner teach-back on the picture/video `if ... else` and `errorBuilder` in `lib/apod_screen.dart` (written by Claude). (2) Stage 2 Task 3 in `docs/superpowers/plans/2026-12-10-stage-2-apod-screen.md`: start the app on `ApodScreen` and run it in Chrome.
+**Latest verified state:** 2026-12-14, Windows copy: `dart format .` (4 files reformatted, then clean), `flutter analyze` (No issues found), `flutter test` (+16: All tests passed); manual run on the Android emulator (Medium Phone API 37), Read more / Show less work. Commit hash: see `git log`.
+**Current stage:** Stage 3 — API integration (not started). Stages 0 to 2 complete. Portable AI Instructions 3.0.2 (proposed), installed at `~/.claude/skills/portable-ai-instructions/` from the unmerged `feat/skill-first-v3.0.2` branch, loaded and version-matched 2026-12-14
+**Next exact task:** Write the Stage 3 plan: fetch the APOD feed with Dio, save a real response as test/fixtures/apod_feed_sample.json, owner writes fromJson with tests.
 
 **Weekend schedule (agreed 2026-12-11):** two sessions a day, 2 to 3 hours apart. Each starts with a 5-minute recall of the previous session and ends with commit and push. If energy is low, swap the session for light review or skip it.
 
@@ -20,7 +20,7 @@
 | Sat 2026-12-12 | 2 | 2:00-3:00 pm | Stage 2 Task 4 (Read more / Show less, `StatefulWidget`, `setState`); close Stage 2 |
 | Sun 2026-12-13 | 3 | 9:00-10:00 am or after church | Stage 3 start: HTTP and JSON basics, save a real feed response as `test/fixtures/apod_feed_sample.json`, write the Stage 3 plan |
 | Sun 2026-12-13 | 4 | 2:00-3:00 pm | Owner writes `fromJson` with tests on the saved fixture |
-**Working tree at checkpoint:** `main` clean after the Task 2 commit; push state: check `git status -sb`
+**Working tree at checkpoint:** `main` clean after the Stage 2 completion commit; push state: check `git status -sb`
 
 ## 1. Purpose
 
@@ -37,7 +37,7 @@ A Flutter app built on NASA Open APIs, used as the vehicle for the owner to mast
 | External APIs | NASA APOD feed (`https://science.nasa.gov/wp-json/wp/v2/apod-basic`, no key) | Astronomy content |
 | Version control | Git and GitHub | History, backup, handoff |
 
-Environment notes: Windows; Android toolchain and Chrome OK; Visual Studio missing (desktop builds not needed). Emulator/device TODO. AI framework setup on 2026-12-07 ran in a Claude cloud container. Claude Code runs in WSL: the Windows Flutter cannot run on WSL paths (CRLF scripts, UNC paths), but runs from WSL via `cmd.exe /c "cd /d C:\Users\BCE-IT\repos\nasa_explorer && flutter test"`. From WSL, run Git on the Windows copy with `-c core.autocrlf=true`, or every file shows as modified.
+Environment notes: Windows; Android toolchain and Chrome OK; Visual Studio missing (desktop builds not needed). Android emulator Medium Phone API 37 works (2026-12-14). AI framework setup on 2026-12-07 ran in a Claude cloud container. Claude Code runs in WSL: the Windows Flutter cannot run on WSL paths (CRLF scripts, UNC paths), but runs from WSL via `cmd.exe /c "cd /d C:\Users\BCE-IT\repos\nasa_explorer && flutter test"`. From WSL, run Git on the Windows copy with `-c core.autocrlf=true`, or every file shows as modified.
 
 ## 3. Roadmap
 
@@ -45,7 +45,7 @@ Mark a stage `[x]` only after it is verified. Add the commit hash in section 4. 
 
 - [x] **Stage 0 — Initialization.** Framework active locally, Flutter installed, project created, kit committed. Verified by `flutter doctor`, `flutter test` on the default app, and skill/plugin checks.
 - [x] **Stage 1 — Core Dart.** Knowledge check first; practise only gaps (null safety, Future/async likely). Verified by small Dart exercises in `test/` and teach-backs.
-- [ ] **Stage 2 — Core Flutter with static data.** One APOD-style screen from a hard-coded sample. Verified by a widget test and running the app.
+- [x] **Stage 2 — Core Flutter with static data.** One APOD-style screen from a hard-coded sample. Verified by a widget test and running the app.
 - [ ] **Stage 3 — API integration.** Fetch the APOD feed with Dio, manual `fromJson`. Verified by a model unit test on a saved sample JSON and a manual run.
 - [ ] **Stage 4 — Loading, success, error, empty, retry.** With setState first. Verified by widget tests per state.
 - [ ] **Stage 5 — State management.** Refactor the working feature to Bloc with sealed events and states, modelled on pokemon_v2's `CollectionBloc`. Verified by bloc tests and unchanged behavior.
@@ -75,6 +75,16 @@ Mark a stage `[x]` only after it is verified. Add the commit hash in section 4. 
 - Commit: map-exercise checkpoint (2026-12-09), adds the test `a map finds a value by its key` to `test/planet_test.dart`
 - Verified by: `dart format` clean, `flutter analyze` (No issues found), `flutter test` (+4: All tests passed)
 
+### Stage 2 — Task 4: Read more / Show less (Stage 2 complete)
+- Commit: "Add Read more toggle and complete Stage 2" (2026-12-14), changes `lib/apod_screen.dart` and `test/apod_screen_test.dart`, plus the Stage 2 doc close-out
+- Verified by: `dart format .` (4 files reformatted, then clean), `flutter analyze` (No issues found), `flutter test` (+16: All tests passed); manual run on the Android emulator (Medium Phone API 37), Read more / Show less work
+- Notes: `ApodScreen` converted to a `StatefulWidget` with the VS Code quick fix; `_expanded`, `setState` and the `TextButton` written by the owner with guidance. Plan Step 5 done: the owner removed `setState`, saw both new tests fail, then restored it. Concepts in `docs/LEARNING_LOG.md`.
+
+### Stage 2 — Task 3: app opens on `ApodScreen`
+- Commit: `3cf0e26` Open app on ApodScreen (Stage 2 Task 3), rewrites `lib/main.dart` (title `NASA Explorer`, `home: ApodScreen(apod: sampleImageApod)`) and replaces the counter test in `test/widget_test.dart`
+- Verified by: no results recorded at the time; the Task 4 checks above (+16 passed) include its test
+- Notes: the plan's Chrome manual run was not recorded; the app was run on the Android emulator during Task 4
+
 ### Stage 2 — Task 2: `ApodScreen` shows one entry
 - Commit: Task 2 (2026-12-10), adds `lib/apod_screen.dart` and `test/apod_screen_test.dart`, plus the pokemon_v2 architecture decision
 - Verified by: `dart format` (0 changed), `flutter analyze` (No issues found), `flutter test` (+14: All tests passed), run by Claude
@@ -92,7 +102,7 @@ Mark a stage `[x]` only after it is verified. Add the commit hash in section 4. 
 
 ## 5. Current working-tree state
 
-Windows copy, 2026-12-10: `main` clean after the Stage 1 completion commit; everything up to `2681ad4` is on GitHub, later commits only after the owner pushes. WSL Git shows false changes on every file (CRLF vs LF); use Windows Git (`git.exe`). Only `env/example.json` exists in `env/`.
+Windows copy, 2026-12-14: `main` clean after the Stage 2 completion commit, pushed to `origin/main`. WSL Git shows false changes on every file (CRLF vs LF); use Windows Git (`git.exe`). Only `env/example.json` exists in `env/`.
 
 ## 6. Known issues and open questions
 

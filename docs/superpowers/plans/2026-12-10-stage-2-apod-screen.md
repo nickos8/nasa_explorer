@@ -48,7 +48,7 @@ Concepts: `import`, `lib/` vs `test/`, `const` constructors, nullable fields for
   - `const Apod sampleImageApod`: date `'2026-12-08'`, title `'Carina Nebula Complex from Roman Space Telescope'`, mediaType `'image'`, imageUrl `'https://assets.science.nasa.gov/dynamicimage/assets/science/cds/apod/apod/2026/december/Carina_Roman_2000.jpg?w=1200&fit=clip'`, credit `'NASA, STScI, Caltech/IPAC'`, explanation `"How do stars form and die? To help answer this question, NASA's new Nancy Grace Roman Space Telescope was deployed to image one of the busiest stellar neighborhoods visible from Earth: the Carina Nebula Complex. The featured image is one of the first taken by the new Roman telescope and reveals previously unseen details in glowing gas and dark dust near young stars."`
   - `const Apod sampleVideoApod`: date `'2026-12-09'`, title `'Gaia Discovers Thousands of Potential Exoplanets'`, mediaType `'video'`, no imageUrl, credit `'ESA/Gaia/DPAC'`, explanation `'Has someone strung up holiday lights across the Milky Way?'`
 
-- [ ] **Step 1: Write the failing tests** in `test/apod_test.dart`
+- [x] **Step 1: Write the failing tests** in `test/apod_test.dart`
 
 ```dart
 test('image sample has a picture URL', () {
@@ -67,19 +67,19 @@ test('credit is null when not given', () {
 });
 ```
 
-- [ ] **Step 2: Run them and see them fail**
+- [x] **Step 2: Run them and see them fail**
 
 Run: `flutter test test/apod_test.dart`
 Expected: compile error, `Apod`, `sampleImageApod` and `sampleVideoApod` are not defined.
 
-- [ ] **Step 3: Write `lib/apod.dart` and `lib/sample_apods.dart`** per the Interfaces block.
+- [x] **Step 3: Write `lib/apod.dart` and `lib/sample_apods.dart`** per the Interfaces block.
 
-- [ ] **Step 4: Run all checks**
+- [x] **Step 4: Run all checks**
 
 Run: `dart format .` then `flutter analyze` then `flutter test`
 Expected: no formatting changes, `No issues found!`, `+9: All tests passed!` (6 existing + 3 new).
 
-- [ ] **Step 5: Commit (after owner approval)**, together with this plan and the 2026-12-10 doc updates
+- [x] **Step 5: Commit (after owner approval)**, together with this plan and the 2026-12-10 doc updates
 
 ```
 git add lib/apod.dart lib/sample_apods.dart test/apod_test.dart docs/
@@ -100,7 +100,7 @@ Concepts: `StatelessWidget`, `build` and `BuildContext`, `Scaffold`, `AppBar`, `
   1. if `mediaType == 'image'` and `imageUrl != null`: `Image.network(imageUrl)` whose `errorBuilder` shows `Text('Picture could not be loaded')`; otherwise `Text('This entry is a video. Videos are not supported yet.')`
   2. title, 3. date, 4. credit only when not null, 5. explanation.
 
-- [ ] **Step 1: Write the failing tests** in `test/apod_screen_test.dart`. Each pumps `MaterialApp(home: ApodScreen(apod: ...))`.
+- [x] **Step 1: Write the failing tests** in `test/apod_screen_test.dart`. Each pumps `MaterialApp(home: ApodScreen(apod: ...))`.
 
 ```dart
 testWidgets('shows title, date, credit and explanation', (tester) async {
@@ -141,21 +141,21 @@ testWidgets('long explanation scrolls instead of overflowing', (tester) async {
 });
 ```
 
-- [ ] **Step 2: Run them and see them fail**
+- [x] **Step 2: Run them and see them fail**
 
 Run: `flutter test test/apod_screen_test.dart`
 Expected: compile error, `ApodScreen` is not defined.
 
-- [ ] **Step 3: Write `ApodScreen`** per the Interfaces block. Use `const` wherever the analyzer suggests it.
+- [x] **Step 3: Write `ApodScreen`** per the Interfaces block. Use `const` wherever the analyzer suggests it.
 
-- [ ] **Step 4: Run all checks**
+- [x] **Step 4: Run all checks**
 
 Run: `dart format .` then `flutter analyze` then `flutter test`
 Expected: no formatting changes, `No issues found!`, all tests pass. (The old counter test still passes; Task 3 replaces it.)
 
 - [ ] **Step 5: Owner breaks one test on purpose** (for example, expect `'2026-12-07'`), reads the failure, restores it.
 
-- [ ] **Step 6: Commit (after owner approval)**
+- [x] **Step 6: Commit (after owner approval)**
 
 ```
 git add lib/apod_screen.dart test/apod_screen_test.dart
@@ -174,7 +174,7 @@ Concepts: `main()`, `runApp()`, `MaterialApp`, `home:`, hot reload vs hot restar
 - Consumes: `ApodScreen`, `sampleImageApod`
 - Produces: `class MyApp extends StatelessWidget` whose `MaterialApp` has `title: 'NASA Explorer'` and `home: ApodScreen(apod: sampleImageApod)`. `MyHomePage` and its state class are deleted.
 
-- [ ] **Step 1: Replace the counter test** in `test/widget_test.dart`
+- [x] **Step 1: Replace the counter test** in `test/widget_test.dart`
 
 ```dart
 testWidgets('app starts on the sample APOD', (tester) async {
@@ -189,9 +189,9 @@ testWidgets('app starts on the sample APOD', (tester) async {
 Run: `flutter test test/widget_test.dart`
 Expected: FAIL; the output says it found 0 widgets with that text (the counter screen is still showing).
 
-- [ ] **Step 3: Rewrite `lib/main.dart`** per the Interfaces block.
+- [x] **Step 3: Rewrite `lib/main.dart`** per the Interfaces block.
 
-- [ ] **Step 4: Run all checks**
+- [x] **Step 4: Run all checks**
 
 Run: `dart format .` then `flutter analyze` then `flutter test`
 Expected: no formatting changes, `No issues found!`, all tests pass.
@@ -201,7 +201,7 @@ Expected: no formatting changes, `No issues found!`, all tests pass.
 Run: `flutter run -d chrome`
 Expected: the Carina Nebula picture loads, with title, date, credit and explanation below. Change `home:` to `sampleVideoApod`, press `r` (hot reload) and compare with `R` (hot restart); then change it back.
 
-- [ ] **Step 6: Commit (after owner approval)**
+- [x] **Step 6: Commit (after owner approval)**
 
 ```
 git add lib/main.dart test/widget_test.dart
@@ -219,7 +219,7 @@ Concepts: `StatefulWidget` vs `StatelessWidget`, the `State` class, `setState()`
 **Interfaces:**
 - Produces: `ApodScreen` becomes a `StatefulWidget` with the same constructor. Its `State` holds `bool _expanded = false`. The explanation `Text` has `key: const Key('apod-explanation')`, `maxLines: _expanded ? null : 4` and `overflow: _expanded ? null : TextOverflow.ellipsis`. Below it a `TextButton` labelled `'Read more'` (collapsed) or `'Show less'` (expanded) flips `_expanded` inside `setState`.
 
-- [ ] **Step 1: Write the failing tests** in `test/apod_screen_test.dart`
+- [x] **Step 1: Write the failing tests** in `test/apod_screen_test.dart`
 
 ```dart
 testWidgets('explanation starts short, Read more expands it', (tester) async {
@@ -247,28 +247,28 @@ testWidgets('Show less returns to the short view', (tester) async {
 });
 ```
 
-- [ ] **Step 2: Run them and see them fail**
+- [x] **Step 2: Run them and see them fail**
 
 Run: `flutter test test/apod_screen_test.dart`
 Expected: FAIL; no widget with key `apod-explanation`.
 
-- [ ] **Step 3: Convert `ApodScreen`** per the Interfaces block; `build` reads `widget.apod`.
+- [x] **Step 3: Convert `ApodScreen`** per the Interfaces block; `build` reads `widget.apod`.
 
-- [ ] **Step 4: Run all checks**
+- [x] **Step 4: Run all checks**
 
 Run: `dart format .` then `flutter analyze` then `flutter test`
 Expected: no formatting changes, `No issues found!`, all tests pass.
 
-- [ ] **Step 5: Owner experiment:** remove `setState` around the change to `_expanded`, run the tests, explain why "Read more expands it" fails, then restore it.
+- [x] **Step 5: Owner experiment:** remove `setState` around the change to `_expanded`, run the tests, explain why "Read more expands it" fails, then restore it.
 
-- [ ] **Step 6: Manual run**
+- [x] **Step 6: Manual run**
 
 Run: `flutter run -d chrome`
 Expected: the explanation shows 4 lines with "...", Read more expands it, Show less shortens it.
 
-- [ ] **Step 7: Close Stage 2 in the docs.** `docs/PROJECT_MEMORY.md`: tick Stage 2, add the checkpoint with verification results, set the next task to the Stage 3 plan (fetch the feed with Dio, save a sample response for the `fromJson` test). `docs/LEARNING_LOG.md`: record the teach-backs from Tasks 1 to 4.
+- [x] **Step 7: Close Stage 2 in the docs.** `docs/PROJECT_MEMORY.md`: tick Stage 2, add the checkpoint with verification results, set the next task to the Stage 3 plan (fetch the feed with Dio, save a sample response for the `fromJson` test). `docs/LEARNING_LOG.md`: record the teach-backs from Tasks 1 to 4.
 
-- [ ] **Step 8: Commit (after owner approval)**
+- [x] **Step 8: Commit (after owner approval)**
 
 ```
 git add lib/apod_screen.dart test/apod_screen_test.dart docs/PROJECT_MEMORY.md docs/LEARNING_LOG.md
