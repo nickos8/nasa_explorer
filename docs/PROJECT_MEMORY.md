@@ -4,13 +4,13 @@
 >
 > Future assistant: read `AGENTS.md` and every document it references before changing the project. Inspect the working tree and tests because GitHub cannot contain uncommitted local work. Never document secrets.
 
-**Last updated:** 2026-12-14
+**Last updated:** 2026-12-15
 **Repository:** `nickos8/nasa_explorer` (public)
 **Default branch:** `main`
 **Source of truth:** the Windows copy `C:\Users\BCE-IT\repos\nasa_explorer` (WSL path `/mnt/c/Users/BCE-IT/repos/nasa_explorer`). Run Flutter and Git there; the separate WSL clone was removed 2026-12-09.
-**Latest verified state:** 2026-12-14, Windows copy: `dart format .` (4 files reformatted, then clean), `flutter analyze` (No issues found), `flutter test` (+16: All tests passed); manual run on the Android emulator (Medium Phone API 37), Read more / Show less work. Commit hash: see `git log`.
-**Current stage:** Stage 3 — API integration (not started). Stages 0 to 2 complete. Portable AI Instructions 3.0.2 (proposed), installed at `~/.claude/skills/portable-ai-instructions/` from the unmerged `feat/skill-first-v3.0.2` branch, loaded and version-matched 2026-12-14
-**Next exact task:** Write the Stage 3 plan: fetch the APOD feed with Dio, save a real response as test/fixtures/apod_feed_sample.json, owner writes fromJson with tests.
+**Latest verified state:** 2026-12-15, Windows copy, after Stage 3 Task 1 (no code changes): `flutter analyze` (No issues found), `flutter test` (+16: All tests passed). Last manual run: 2026-12-14 on the Android emulator (Medium Phone API 37). Commit hash: see `git log`.
+**Current stage:** Stage 3 — API integration (Task 1 of 5 done). Stages 0 to 2 complete. Portable AI Instructions 3.0.2 (proposed), installed at `~/.claude/skills/portable-ai-instructions/` from the unmerged `feat/skill-first-v3.0.2` branch, loaded and version-matched 2026-12-14
+**Next exact task:** Stage 3 Task 2 in docs/superpowers/plans/2026-12-14-stage-3-apod-feed.md: htmlToText cleans feed text.
 
 **Weekend schedule (agreed 2026-12-11):** two sessions a day, 2 to 3 hours apart. Each starts with a 5-minute recall of the previous session and ends with commit and push. If energy is low, swap the session for light review or skip it.
 
@@ -54,6 +54,12 @@ Mark a stage `[x]` only after it is verified. Add the commit hash in section 4. 
 - [ ] **Stage 8 — Production readiness.** Tests, error handling, security review, performance, final architecture review.
 
 ## 4. Verified checkpoints
+
+### Stage 3 — Task 1: feed fixture and picture URL rule
+- Commit: "Save APOD feed fixture and Stage 3 plan" (2026-12-15), adds `test/fixtures/apod_feed_sample.json` and the Stage 3 plan (`docs/superpowers/plans/2026-12-14-stage-3-apod-feed.md`, Task 1 Steps 1 to 3 ticked), plus the picture URL rule in `docs/DECISIONS.md`
+- Saved: 3 entries from the live feed (fetched 2026-12-15): 2026-12-14 "Wings of the Seagull Nebula" (image), 2026-12-13 "Geminid Meteors over MAGIC Telescopes" (image), 2026-12-09 "Gaia Discovers Thousands of Potential Exoplanets" (video); `basic_html` removed, every other field as NASA sent it
+- Verified by: the file parses as JSON, top level is a list of 3, UTF-8 without a BOM (first byte `[`); `flutter analyze` and `flutter test` rerun with no code changes (results below in "Latest verified state")
+- Notes: picture rule checked on `Seagull_Wan_4718.jpg`: only the `dynamicimage/assets/` form + `?w=1200&fit=clip` resizes (1200×788). The video entry's `hdurl` holds a still-picture URL, so `fromJson` must decide by `media_type`. Fixture written by Claude at the owner's request.
 
 ### Stage 0 — Scaffold (complete)
 - Commits: `911a0c6` Add AI handoff kit; `54f51e3` Create Flutter project scaffold

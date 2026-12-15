@@ -60,6 +60,8 @@
 
 **Revisit when:** the feed changes shape or stops responding.
 
+**Picture URL rule (checked 2026-12-15):** take `hdurl`, replace `content/dam/` with `dynamicimage/assets/`, then add `?w=1200&fit=clip`. Checked on `Seagull_Wan_4718.jpg`: the plain `hdurl` + `?w=1200&fit=clip` returned the full 4718×3100 picture (resize ignored); the `dynamicimage/assets/` form returned 1200×788. The video entry in the fixture (2026-12-09) also has a full `hdurl` URL (a still picture, `aurora_variable_planetary_transits_offset_4K.jpg`), so a non-empty `hdurl` does not mean an image entry: decide with `media_type`.
+
 ### Target architecture: follow pokemon_v2, Bloc instead of Cubit (2026-12-10)
 
 **Decision:** The finished app follows the architecture of the owner's `nickos8/pokemon_v2` (`main` checked 2026-12-10): one feature folder `lib/features/apod/` with `domain/` (entities, repository interfaces, use cases), `data/` (datasources, models, repository implementations) and `presentation/` (`bloc/` with separate event, state and bloc files, `pages/`, `widgets/`), plus `lib/core/` (`di/`, `theme/`, `utils/`) and `test/fakes/` with fake repositories. State management uses Bloc with sealed event classes, not Cubit. Planned blocs: `FeedBloc` (like `SearchBloc`) and `FavoritesBloc` (like `CollectionBloc`). Repository interfaces return `Either<Failure, T>`.
