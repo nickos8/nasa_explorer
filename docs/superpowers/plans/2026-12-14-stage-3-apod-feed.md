@@ -56,7 +56,7 @@ Concepts: what a JSON response looks like (list of objects), a test fixture, why
 
 - [x] **Step 3: Confirm the picture resize rule.** For the image entry, open in Chrome: (a) `hdurl` + `?w=1200&fit=clip`, (b) `hdurl` with `content/dam/` replaced by `dynamicimage/assets/`, plus `?w=1200&fit=clip`. Record which one returns a resized picture. Also note what `hdurl` holds for the video entry. Record the rule in `docs/DECISIONS.md` under the APOD feature entry.
 
-- [ ] **Step 4: Commit (after owner approval)**
+- [x] **Step 4: Commit (after owner approval)**
 
 ```
 git add test/fixtures/apod_feed_sample.json docs/DECISIONS.md docs/superpowers/plans/2026-12-14-stage-3-apod-feed.md docs/PROJECT_MEMORY.md
@@ -74,7 +74,7 @@ Concepts: `RegExp`, `replaceAll` and `replaceAllMapped`, HTML entities, a top-le
 **Interfaces:**
 - Produces: `String htmlToText(String html)` in `package:nasa_explorer/html_to_text.dart`. It removes tags (`<...>`), decodes `&amp;`, `&quot;`, `&lt;`, `&gt;`, `&nbsp;` and numeric entities (`&#8217;` becomes `’`), turns any run of spaces and line breaks into one space, and trims.
 
-- [ ] **Step 1: Write the failing tests** in `test/html_to_text_test.dart`
+- [x] **Step 1: Write the failing tests** in `test/html_to_text_test.dart`
 
 ```dart
 import 'package:flutter_test/flutter_test.dart';
@@ -97,16 +97,16 @@ void main() {
 }
 ```
 
-- [ ] **Step 2: Run them and see them fail**
+- [x] **Step 2: Run them and see them fail**
 
 Run: `flutter test test/html_to_text_test.dart`
 Expected: FAIL; `html_to_text.dart` does not exist.
 
-- [ ] **Step 3: Write `htmlToText`** per the Interfaces block.
+- [x] **Step 3: Write `htmlToText`** per the Interfaces block.
 
-- [ ] **Step 4: Run all checks** (`dart format .`, `flutter analyze`, `flutter test`). Expected: all pass.
+- [x] **Step 4: Run all checks** (`dart format .`, `flutter analyze`, `flutter test`). Expected: all pass.
 
-- [ ] **Step 5: Commit (after owner approval)**: `git commit -m "Add htmlToText for feed text"`
+- [x] **Step 5: Commit (after owner approval)**: `git commit -m "Add htmlToText for feed text"`
 
 ### Task 3: `Apod.fromJson`
 
@@ -124,7 +124,7 @@ Concepts: `Map<String, dynamic>`, `dynamic` vs a real type, casting with `as Str
   - `imageUrl`: the resized URL built from `hdurl` with the rule from Task 1 Step 3, only when `media_type` is `image` and `hdurl` is not empty; otherwise `null`.
 - The constructor and the Stage 2 samples do not change.
 
-- [ ] **Step 1: Write the failing tests** in `test/apod_test.dart` (add `import 'dart:convert';` and `import 'dart:io';`)
+- [x] **Step 1: Write the failing tests** in `test/apod_test.dart` (add `import 'dart:convert';` and `import 'dart:io';`)
 
 ```dart
 test('fromJson reads an image entry', () {
@@ -195,7 +195,7 @@ test('every entry in the saved feed parses', () {
 });
 ```
 
-- [ ] **Step 2: Run them and see them fail**
+- [x] **Step 2: Run them and see them fail**
 
 Run: `flutter test test/apod_test.dart`
 Expected: FAIL; `Apod.fromJson` does not exist.

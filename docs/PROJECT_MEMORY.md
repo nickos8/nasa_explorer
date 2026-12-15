@@ -9,8 +9,8 @@
 **Default branch:** `main`
 **Source of truth:** the Windows copy `C:\Users\BCE-IT\repos\nasa_explorer` (WSL path `/mnt/c/Users/BCE-IT/repos/nasa_explorer`). Run Flutter and Git there; the separate WSL clone was removed 2026-12-09.
 **Latest verified state:** 2026-12-15, Windows copy, after Stage 3 Task 1 (no code changes): `flutter analyze` (No issues found), `flutter test` (+16: All tests passed). Last manual run: 2026-12-14 on the Android emulator (Medium Phone API 37). Commit hash: see `git log`.
-**Current stage:** Stage 3 — API integration (Task 1 of 5 done). Stages 0 to 2 complete. Portable AI Instructions 3.0.2 (proposed), installed at `~/.claude/skills/portable-ai-instructions/` from the unmerged `feat/skill-first-v3.0.2` branch, loaded and version-matched 2026-12-14
-**Next exact task:** Stage 3 Task 2 in docs/superpowers/plans/2026-12-14-stage-3-apod-feed.md: htmlToText cleans feed text.
+**Current stage:** Stage 3 — API integration (Tasks 1 and 2 of 5 done; Task 3 in progress). Stages 0 to 2 complete. Portable AI Instructions 3.0.2 (proposed), installed at `~/.claude/skills/portable-ai-instructions/` from the unmerged `feat/skill-first-v3.0.2` branch, loaded and version-matched 2026-12-14
+**Next exact task:** Stage 3 Task 3 Step 3 in docs/superpowers/plans/2026-12-14-stage-3-apod-feed.md: write `Apod.fromJson` in `lib/apod.dart`. The four `fromJson` tests are already in `test/apod_test.dart` and fail to compile until it exists (expected).
 
 **Weekend schedule (agreed 2026-12-11):** two sessions a day, 2 to 3 hours apart. Each starts with a 5-minute recall of the previous session and ends with commit and push. If energy is low, swap the session for light review or skip it.
 
@@ -54,6 +54,14 @@ Mark a stage `[x]` only after it is verified. Add the commit hash in section 4. 
 - [ ] **Stage 8 — Production readiness.** Tests, error handling, security review, performance, final architecture review.
 
 ## 4. Verified checkpoints
+
+### Stage 3 — Task 2: `htmlToText`
+- Commit: `11b609f` (2026-12-15), adds `lib/html_to_text.dart` and `test/html_to_text_test.dart`
+- Verified by: `dart format` clean, `flutter analyze` (No issues found), `flutter test` (+19: All tests passed)
+- Notes: owner typed the tests and wrote the function in three parts (tags, entities, spaces), watching tests pass one at a time
+
+### Stage 3 — Task 3: `Apod.fromJson` (in progress)
+- 2026-12-15: four failing tests added to `test/apod_test.dart` (written by Claude at the owner's request, reviewed by the owner); `flutter test test/apod_test.dart` fails with "Member not found: 'Apod.fromJson'" as planned. Paused before Step 3 (owner low on sleep).
 
 ### Stage 3 — Task 1: feed fixture and picture URL rule
 - Commit: "Save APOD feed fixture and Stage 3 plan" (2026-12-15), adds `test/fixtures/apod_feed_sample.json` and the Stage 3 plan (`docs/superpowers/plans/2026-12-14-stage-3-apod-feed.md`, Task 1 Steps 1 to 3 ticked), plus the picture URL rule in `docs/DECISIONS.md`
