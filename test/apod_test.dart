@@ -31,11 +31,9 @@ void main() {
       'date': '2026-12-13',
       'title': 'Geminid Meteors over MAGIC Telescopes',
       'media_type': 'image',
-      'explanation':
-          '<strong>Explanation:</strong> What&#8217;s crashing into <a href="x">Earth</a>?',
+      'explanation': '<strong>Explanation:</strong> What&#8217;s crashing into <a href="x">Earth</a>?',
       'credit': '<a href="x">Marcin Rosadziński</a>',
-      'hdurl':
-          'https://assets.science.nasa.gov/content/dam/science/cds/apod/pic.jpg',
+      'hdurl': 'https://assets.science.nasa.gov/content/dam/science/cds/apod/pic.jpg',
     });
 
     expect(apod.date, '2026-12-13');
@@ -56,8 +54,7 @@ void main() {
       'media_type': 'video',
       'explanation': 'Holiday lights?',
       'credit': 'ESA/Gaia/DPAC',
-      'hdurl':
-          'https://assets.science.nasa.gov/content/dam/science/cds/apod/still.jpg',
+      'hdurl': 'https://assets.science.nasa.gov/content/dam/science/cds/apod/still.jpg',
     });
 
     expect(apod.imageUrl, isNull);
@@ -83,11 +80,9 @@ void main() {
   });
 
   test('every entry in the saved feed parses', () {
-    final feed =
-        jsonDecode(
-              File('test/fixtures/apod_feed_sample.json').readAsStringSync(),
-            )
-            as List<dynamic>;
+    final feed = jsonDecode(
+      File('test/fixtures/apod_feed_sample.json').readAsStringSync(),
+    ) as List<dynamic>;
 
     final apods = feed
         .map((entry) => Apod.fromJson(entry as Map<String, dynamic>))
