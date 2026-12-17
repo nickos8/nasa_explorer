@@ -8,10 +8,11 @@
 import 'package:flutter_test/flutter_test.dart';
 
 import 'package:nasa_explorer/main.dart';
+import 'package:nasa_explorer/sample_apods.dart';
 
 void main() {
   testWidgets('app starts on the sample APOD', (tester) async {
-    await tester.pumpWidget(const MyApp());
+    await tester.pumpWidget(const MyApp(apod: sampleImageApod));
     expect(
       find.text('Carina Nebula Complex from Roman Space Telescope'),
       findsOneWidget,

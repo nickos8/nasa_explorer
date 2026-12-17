@@ -1,4 +1,4 @@
-import 'package:nasa_explorer/html_to_text.dart'; // NEW
+import 'package:nasa_explorer/html_to_text.dart';
 
 class Apod {
   const Apod({
@@ -11,7 +11,6 @@ class Apod {
   });
 
   factory Apod.fromJson(Map<String, dynamic> json) {
-    // NEW: everything down to its closing }
     final mediaType = json['media_type'] as String;
     final hdurl = json['hdurl'] as String?;
 

@@ -200,13 +200,13 @@ test('every entry in the saved feed parses', () {
 Run: `flutter test test/apod_test.dart`
 Expected: FAIL; `Apod.fromJson` does not exist.
 
-- [ ] **Step 3: Write `Apod.fromJson`** per the Interfaces block.
+- [x] **Step 3: Write `Apod.fromJson`** per the Interfaces block.
 
-- [ ] **Step 4: Run all checks.** Expected: all pass.
+- [x] **Step 4: Run all checks.** Expected: all pass.
 
-- [ ] **Step 5: Owner experiment:** in the fixture test, change one entry's `title` to a number (`123`), run the test, read the type error, restore it.
+- [x] **Step 5: Owner experiment:** in the fixture test, change one entry's `title` to a number (`123`), run the test, read the type error, restore it.
 
-- [ ] **Step 6: Commit (after owner approval)**: `git commit -m "Add Apod.fromJson with fixture tests"`
+- [x] **Step 6: Commit (after owner approval)**: `git commit -m "Add Apod.fromJson with fixture tests"`
 
 ### Task 4: `ApodService` fetches the feed with Dio
 
@@ -220,9 +220,9 @@ Concepts: adding a package (`flutter pub add`), an HTTP GET with Dio, `Future<Li
 **Interfaces:**
 - Produces: `class ApodService { ApodService(Dio dio); Future<List<Apod>> fetchRecent(); }` in `package:nasa_explorer/apod_service.dart`. `fetchRecent` sends GET to the feed URL, reads `response.data` as `List<dynamic>`, and maps each entry with `Apod.fromJson`.
 
-- [ ] **Step 1: Add Dio:** `flutter pub add dio`. Check that `pubspec.yaml` now lists `dio`.
+- [x] **Step 1: Add Dio:** `flutter pub add dio`. Check that `pubspec.yaml` now lists `dio`.
 
-- [ ] **Step 2: Write the failing test** in `test/apod_service_test.dart`
+- [x] **Step 2: Write the failing test** in `test/apod_service_test.dart`
 
 ```dart
 import 'dart:convert';
@@ -256,16 +256,16 @@ void main() {
 }
 ```
 
-- [ ] **Step 3: Run it and see it fail**
+- [x] **Step 3: Run it and see it fail**
 
 Run: `flutter test test/apod_service_test.dart`
 Expected: FAIL; `apod_service.dart` does not exist.
 
-- [ ] **Step 4: Write `ApodService`** per the Interfaces block.
+- [x] **Step 4: Write `ApodService`** per the Interfaces block.
 
-- [ ] **Step 5: Run all checks.** Expected: all pass.
+- [x] **Step 5: Run all checks.** Expected: all pass.
 
-- [ ] **Step 6: Commit (after owner approval)**: `git commit -m "Add ApodService with Dio"`
+- [x] **Step 6: Commit (after owner approval)**: `git commit -m "Add ApodService with Dio"`
 
 ### Task 5: Start the app on today's entry
 
@@ -278,25 +278,25 @@ Concepts: `async main()`, `await` before `runApp`, why the screen did not need t
 **Interfaces:**
 - Produces: `MyApp({super.key, required Apod apod})`, `home: ApodScreen(apod: apod)`. `main()` is `async`: it awaits `ApodService(Dio()).fetchRecent()` and calls `runApp(MyApp(apod: apods.first))`.
 
-- [ ] **Step 1: Update the test.** In `test/widget_test.dart`, pump `const MyApp(apod: sampleImageApod)` (import `sample_apods.dart`). The test still uses the sample, so it never needs the network.
+- [x] **Step 1: Update the test.** In `test/widget_test.dart`, pump `const MyApp(apod: sampleImageApod)` (import `sample_apods.dart`). The test still uses the sample, so it never needs the network.
 
-- [ ] **Step 2: Run it and see it fail**
+- [x] **Step 2: Run it and see it fail**
 
 Run: `flutter test test/widget_test.dart`
 Expected: FAIL; `MyApp` has no `apod` parameter.
 
-- [ ] **Step 3: Rewrite `main.dart`** per the Interfaces block.
+- [x] **Step 3: Rewrite `main.dart`** per the Interfaces block.
 
-- [ ] **Step 4: Run all checks.** Expected: all pass.
+- [x] **Step 4: Run all checks.** Expected: all pass.
 
-- [ ] **Step 5: Manual run** on the emulator: `flutter run -d emulator-5554`.
+- [x] **Step 5: Manual run** on the emulator: `flutter run -d emulator-5554`.
 Expected: after a short blank screen, the app shows the newest date from the feed (today or yesterday), with a picture or the video notice, clean explanation text and Read more.
 
-- [ ] **Step 6: Offline check:** turn on airplane mode in the emulator, press `R`. Record what happens (blank screen or error). Do not fix it: this is the problem Stage 4 solves.
+- [x] **Step 6: Offline check:** turn on airplane mode in the emulator, press `R`. Record what happens (blank screen or error). Do not fix it: this is the problem Stage 4 solves.
 
-- [ ] **Step 7: Close Stage 3 in the docs.** `docs/PROJECT_MEMORY.md`: tick Stage 3, add checkpoints with verification results and the offline result, set the next task to the Stage 4 plan. `docs/LEARNING_LOG.md`: record the concepts covered in Tasks 1 to 5. Update the Technology table if anything changed.
+- [x] **Step 7: Close Stage 3 in the docs.** `docs/PROJECT_MEMORY.md`: tick Stage 3, add checkpoints with verification results and the offline result, set the next task to the Stage 4 plan. `docs/LEARNING_LOG.md`: record the concepts covered in Tasks 1 to 5. Update the Technology table if anything changed.
 
-- [ ] **Step 8: Commit (after owner approval)**
+- [x] **Step 8: Commit (after owner approval)**
 
 ```
 git add lib test docs pubspec.yaml pubspec.lock

@@ -4,13 +4,13 @@
 >
 > Future assistant: read `AGENTS.md` and every document it references before changing the project. Inspect the working tree and tests because GitHub cannot contain uncommitted local work. Never document secrets.
 
-**Last updated:** 2026-12-15
+**Last updated:** 2026-12-17
 **Repository:** `nickos8/nasa_explorer` (public)
 **Default branch:** `main`
 **Source of truth:** the Windows copy `C:\Users\BCE-IT\repos\nasa_explorer` (WSL path `/mnt/c/Users/BCE-IT/repos/nasa_explorer`). Run Flutter and Git there; the separate WSL clone was removed 2026-12-09.
-**Latest verified state:** 2026-12-15, Windows copy, after Stage 3 Task 1 (no code changes): `flutter analyze` (No issues found), `flutter test` (+16: All tests passed). Last manual run: 2026-12-14 on the Android emulator (Medium Phone API 37). Commit hash: see `git log`.
-**Current stage:** Stage 3 — API integration (Tasks 1 and 2 of 5 done; Task 3 in progress). Stages 0 to 2 complete. Portable AI Instructions 3.0.2 (proposed), installed at `~/.claude/skills/portable-ai-instructions/` from the unmerged `feat/skill-first-v3.0.2` branch, loaded and version-matched 2026-12-14
-**Next exact task:** Stage 3 Task 3 Step 3 in docs/superpowers/plans/2026-12-14-stage-3-apod-feed.md: write `Apod.fromJson` in `lib/apod.dart`. The four `fromJson` tests are already in `test/apod_test.dart` and fail to compile until it exists (expected).
+**Latest verified state:** 2026-12-17, Windows copy, after Stage 3 Task 5: `dart format .` (clean after the Task 5 reformat), `flutter analyze` (No issues found), `flutter test` (+24: All tests passed). Last manual run: 2026-12-17 on the Android emulator (Medium Phone API 37), showing today's real APOD. Commit hash: see `git log`.
+**Current stage:** Stage 4 — Loading, success, error, empty, retry (not started). Stages 0 to 3 complete. Portable AI Instructions 3.0.2 (proposed), installed at `~/.claude/skills/portable-ai-instructions/` from the unmerged `feat/skill-first-v3.0.2` branch, loaded and version-matched 2026-12-14
+**Next exact task:** Write the Stage 4 plan
 
 **Weekend schedule (agreed 2026-12-11):** two sessions a day, 2 to 3 hours apart. Each starts with a 5-minute recall of the previous session and ends with commit and push. If energy is low, swap the session for light review or skip it.
 
@@ -20,7 +20,7 @@
 | Sat 2026-12-12 | 2 | 2:00-3:00 pm | Stage 2 Task 4 (Read more / Show less, `StatefulWidget`, `setState`); close Stage 2 |
 | Sun 2026-12-13 | 3 | 9:00-10:00 am or after church | Stage 3 start: HTTP and JSON basics, save a real feed response as `test/fixtures/apod_feed_sample.json`, write the Stage 3 plan |
 | Sun 2026-12-13 | 4 | 2:00-3:00 pm | Owner writes `fromJson` with tests on the saved fixture |
-**Working tree at checkpoint:** `main` clean after the Stage 2 completion commit; push state: check `git status -sb`
+**Working tree at checkpoint:** `main` clean after the Stage 3 completion commit; push state: check `git status -sb`
 
 ## 1. Purpose
 
@@ -46,7 +46,7 @@ Mark a stage `[x]` only after it is verified. Add the commit hash in section 4. 
 - [x] **Stage 0 — Initialization.** Framework active locally, Flutter installed, project created, kit committed. Verified by `flutter doctor`, `flutter test` on the default app, and skill/plugin checks.
 - [x] **Stage 1 — Core Dart.** Knowledge check first; practise only gaps (null safety, Future/async likely). Verified by small Dart exercises in `test/` and teach-backs.
 - [x] **Stage 2 — Core Flutter with static data.** One APOD-style screen from a hard-coded sample. Verified by a widget test and running the app.
-- [ ] **Stage 3 — API integration.** Fetch the APOD feed with Dio, manual `fromJson`. Verified by a model unit test on a saved sample JSON and a manual run.
+- [x] **Stage 3 — API integration.** Fetch the APOD feed with Dio, manual `fromJson`. Verified by a model unit test on a saved sample JSON and a manual run.
 - [ ] **Stage 4 — Loading, success, error, empty, retry.** With setState first. Verified by widget tests per state.
 - [ ] **Stage 5 — State management.** Refactor the working feature to Bloc with sealed events and states, modelled on pokemon_v2's `CollectionBloc`. Verified by bloc tests and unchanged behavior.
 - [ ] **Stage 6 — Architecture.** Move to the pokemon_v2 layout (target in `docs/DECISIONS.md`, 2026-12-10): data/domain/presentation, repository interfaces returning `Either`, fake repositories in tests.
@@ -60,8 +60,18 @@ Mark a stage `[x]` only after it is verified. Add the commit hash in section 4. 
 - Verified by: `dart format` clean, `flutter analyze` (No issues found), `flutter test` (+19: All tests passed)
 - Notes: owner typed the tests and wrote the function in three parts (tags, entities, spaces), watching tests pass one at a time
 
-### Stage 3 — Task 3: `Apod.fromJson` (in progress)
-- 2026-12-15: four failing tests added to `test/apod_test.dart` (written by Claude at the owner's request, reviewed by the owner); `flutter test test/apod_test.dart` fails with "Member not found: 'Apod.fromJson'" as planned. Paused before Step 3 (owner low on sleep).
+### Stage 3 — Task 5: app opens on today's APOD (Stage 3 complete)
+- Commit: "Open the app on today's APOD and complete Stage 3" (2026-12-17), changes `lib/main.dart` (`main` is `async`, awaits `ApodService(Dio()).fetchRecent()`, runs `MyApp(apod: apods.first)`; `MyApp` takes a required `Apod`), `test/widget_test.dart` (pumps `MyApp(apod: sampleImageApod)`, so it never needs the network) and `lib/apod.dart` (`// NEW` comments removed only), plus the Stage 3 doc close-out
+- Verified by: `dart format .` (3 files reformatted), `flutter analyze` (No issues found), `flutter test` (+24: All tests passed); manual run on the Android emulator (Medium Phone API 37): today's real APOD showed ("Geminids Between Winter Walnut Trees", 2026-12-17, credit Eder Galway), clean text, Read more works
+- Offline check (Step 6): with Airplane mode on, the app could not start (see Known issues). Not fixed on purpose: Stage 4 fixes it.
+
+### Stage 3 — Task 4: `ApodService` with Dio
+- Commit: `924f3e6` Add ApodService with Dio (2026-12-16), adds `lib/apod_service.dart` and `test/apod_service_test.dart`, adds `dio` to `pubspec.yaml` and `pubspec.lock`
+- Notes: the test fakes the network with a Dio interceptor; the service receives its `Dio` through the constructor
+
+### Stage 3 — Task 3: `Apod.fromJson`
+- Commit: `319a6d1` Add Apod.fromJson with ficture tests (2026-12-16; "ficture" is a typo in the message), adds `Apod.fromJson` to `lib/apod.dart` and finishes the fixture tests in `test/apod_test.dart`
+- Notes: the four failing tests were written 2026-12-15 by Claude at the owner's request and reviewed by the owner; `fromJson` reads `Map<String, dynamic>` with `as String` guards and decides picture vs video by `media_type`
 
 ### Stage 3 — Task 1: feed fixture and picture URL rule
 - Commit: "Save APOD feed fixture and Stage 3 plan" (2026-12-15), adds `test/fixtures/apod_feed_sample.json` and the Stage 3 plan (`docs/superpowers/plans/2026-12-14-stage-3-apod-feed.md`, Task 1 Steps 1 to 3 ticked), plus the picture URL rule in `docs/DECISIONS.md`
@@ -116,7 +126,7 @@ Mark a stage `[x]` only after it is verified. Add the commit hash in section 4. 
 
 ## 5. Current working-tree state
 
-Windows copy, 2026-12-14: `main` clean after the Stage 2 completion commit, pushed to `origin/main`. WSL Git shows false changes on every file (CRLF vs LF); use Windows Git (`git.exe`). Only `env/example.json` exists in `env/`.
+Windows copy, 2026-12-17: `main` clean after the Stage 3 completion commit, pushed to `origin/main`. WSL Git shows false changes on every file (CRLF vs LF); use Windows Git (`git.exe`). Only `env/example.json` exists in `env/`.
 
 ## 6. Known issues and open questions
 
@@ -124,3 +134,4 @@ Windows copy, 2026-12-14: `main` clean after the Stage 2 completion commit, push
 - Rate limits of the APOD feed not documented or verified.
 - Feature confirmed 2026-12-10: APOD feed plus favorites with a personal note (see `docs/DECISIONS.md`). Planets were considered and dropped.
 - Repository is public: `LEARNING_LOG.md` holds concepts and status only.
+- Offline start (found 2026-12-17, Stage 3 Task 5 Step 6): with Airplane mode on, the app cannot start: `main` awaits the feed, the request fails, and `runApp` is never reached. Left unfixed on purpose; Stage 4 (loading, error, retry) fixes it.
