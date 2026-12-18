@@ -65,8 +65,8 @@ class FakeApodService extends ApodService {
 }
 ```
 
-- [ ] **Step 1: Write `test/fakes/fake_apod_service.dart`** as above.
-- [ ] **Step 2: Run `flutter analyze`.** Expected: No issues found. (There is no test yet; Task 2 uses the fake.)
+- [x] **Step 1: Write `test/fakes/fake_apod_service.dart`** as above.
+- [x] **Step 2: Run `flutter analyze`.** Expected: No issues found. (There is no test yet; Task 2 uses the fake.)
 
 ### Task 2: `ApodLoader`: loading and success
 
@@ -79,7 +79,7 @@ Concepts: `initState` (runs once, when the widget first appears), why `setState`
 **Interfaces:**
 - Produces: `class ApodLoader extends StatefulWidget` with `const ApodLoader({super.key, required ApodService service})`. Its State holds `bool _loading = true`, `String? _error`, `List<Apod> _apods = const []`. `initState` calls `_load()`. `_load()` awaits `widget.service.fetchRecent()`, returns early if `!mounted`, then `setState` with the list and `_loading = false`. `build`: while loading, a `Scaffold` with a centered `CircularProgressIndicator`; on success, `ApodScreen(apod: _apods.first)`.
 
-- [ ] **Step 1: Write the failing tests** in `test/apod_loader_test.dart`
+- [x] **Step 1: Write the failing tests** in `test/apod_loader_test.dart`
 
 ```dart
 import 'package:dio/dio.dart';
@@ -111,10 +111,10 @@ void main() {
 }
 ```
 
-- [ ] **Step 2: Run them and see them fail.** Run: `flutter test test/apod_loader_test.dart`. Expected: FAIL; `apod_loader.dart` does not exist.
-- [ ] **Step 3: Write `ApodLoader`** per the Interfaces block (loading and success only).
-- [ ] **Step 4: Run all checks.** Expected: all pass.
-- [ ] **Step 5: Commit (after owner approval):** `git commit -m "Add ApodLoader with loading and success states"`
+- [x] **Step 2: Run them and see them fail.** Run: `flutter test test/apod_loader_test.dart`. Expected: FAIL; `apod_loader.dart` does not exist.
+- [x] **Step 3: Write `ApodLoader`** per the Interfaces block (loading and success only).
+- [x] **Step 4: Run all checks.** Expected: all pass.
+- [x] **Step 5: Commit (after owner approval):** `git commit -m "Add ApodLoader with loading and success states"`
 
 ### Task 3: Error state and Retry
 

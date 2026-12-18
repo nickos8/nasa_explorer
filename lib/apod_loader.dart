@@ -1,15 +1,12 @@
-import 'package:material_ui/material_ui.dart';
-import 'package:nasa_explorer/apod.dart';
-import 'package:nasa_explorer/apod_screen.dart';
-import 'package:nasa_explorer/apod_service.dart';
+import 'package:dio/dio.dart'; // DioException
+import 'package:material_ui/material_ui.dart'; // widgets
+import 'package:nasa_explorer/apod.dart'; // Apod type
+import 'package:nasa_explorer/apod_screen.dart'; // success screen
+import 'package:nasa_explorer/apod_service.dart'; // downloader
 
-// The screen that LOADS the APODs, then shows the right thing:
-// a spinner while waiting, then the APOD (Task 2).
-// Error, Retry and empty come in Tasks 3 and 4.
+// Loads APODs; shows spinner, APOD, or error + Retry.
 class ApodLoader extends StatefulWidget {
-  // It RECEIVES the service from outside:
-  //   the real app gives the real ApodService (Task 5);
-  //   tests give FakeApodService.
+  // Service comes from outside: real in the app, fake in tests.
   const ApodLoader({super.key, required this.service});
 
   final ApodService service;
@@ -19,42 +16,95 @@ class ApodLoader extends StatefulWidget {
 }
 
 class _ApodLoaderState extends State<ApodLoader> {
-  // The screen's memory. It STARTS in the loading state,
-  // so the very first frame shows the spinner.
-  bool _loading = true;
-  List<Apod> _apods = const [];
+  // ── State: decides what build() shows ──
+  bool _loading = true; // starts loading → first frame = spinner
+  String? _error; // null = no error; text = message
+  List<Apod> _apods = const []; // loaded APODs
 
-  // Runs ONCE, when the screen first appears: the right moment to start loading.
+  // Runs once when the screen opens. No setState here.
   @override
   void initState() {
-    super.initState(); // always first: let Flutter set up the State
-    _load(); // start loading (we don't wait for it here)
+    super.initState();
+    _load();
   }
 
-  // Ask the service for the APODs, then update the screen.
+  // Fetch APODs, then switch to success or error.
   Future<void> _load() async {
-    final apods = await widget.service.fetchRecent();
-
-    // While we waited, the user may have left this screen.
-    // `mounted` = "is this screen still on display?". If not, stop:
-    // calling setState on a screen that's gone causes an error.
-    if (!mounted) return;
-
-    // Save the data and stop loading, then redraw.
-    setState(() {
-      _apods = apods;
-      _loading = false;
-    });
+    try {
+      final apods = await widget.service.fetchRecent();
+      if (!mounted) return; // screen closed while waiting → stop
+      setState(() {
+        _apods = apods;
+        _loading = false;
+      });
+    } on DioException catch (e) {
+      // Network problem.
+      if (!mounted) return;
+      setState(() {
+        _error = _messageFor(e);
+        _loading = false;
+      });
+    } catch (_) {
+      // Any other problem (e.g. bad data).
+      if (!mounted) return;
+      setState(() {
+        _error = "Something went wrong while loading today's picture.";
+        _loading = false;
+      });
+    }
   }
 
+  // Retry: clear error, show spinner, load again.
+  void _retry() {
+    setState(() {
+      _loading = true;
+      _error = null;
+    });
+    _load();
+  }
+
+  // Network error → friendly message.
+  String _messageFor(DioException e) {
+    switch (e.type) {
+      case DioExceptionType.connectionError: // no internet
+      case DioExceptionType.connectionTimeout: // too slow to connect
+      case DioExceptionType.sendTimeout: // too slow to send
+      case DioExceptionType.receiveTimeout: // too slow to answer
+        return "Couldn't reach NASA. Check your internet connection.";
+      default:
+        return "Something went wrong while loading today's picture.";
+    }
+  }
+
+  // Pick the screen for the current state.
   @override
   Widget build(BuildContext context) {
-    // STATE 1: LOADING -> a spinner in the middle of the screen.
+    // Loading
     if (_loading) {
       return const Scaffold(body: Center(child: CircularProgressIndicator()));
     }
 
-    // STATE 2: SUCCESS -> your Stage 2 screen, with today's (first) APOD.
+    // Error
+    if (_error != null) {
+      return Scaffold(
+        appBar: AppBar(title: const Text('Astronomy Picture of the Day')),
+        body: Center(
+          child: Padding(
+            padding: const EdgeInsets.all(24),
+            child: Column(
+              mainAxisSize: MainAxisSize.min, // shrink to fit
+              children: [
+                Text(_error!, textAlign: TextAlign.center),
+                const SizedBox(height: 16), // gap
+                FilledButton(onPressed: _retry, child: const Text('Retry')),
+              ],
+            ),
+          ),
+        ),
+      );
+    }
+
+    // Success: newest APOD.
     return ApodScreen(apod: _apods.first);
   }
 }

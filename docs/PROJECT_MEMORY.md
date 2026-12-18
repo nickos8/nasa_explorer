@@ -4,13 +4,13 @@
 >
 > Future assistant: read `AGENTS.md` and every document it references before changing the project. Inspect the working tree and tests because GitHub cannot contain uncommitted local work. Never document secrets.
 
-**Last updated:** 2026-12-17
+**Last updated:** 2026-12-18
 **Repository:** `nickos8/nasa_explorer` (public)
 **Default branch:** `main`
 **Source of truth:** the Windows copy `C:\Users\BCE-IT\repos\nasa_explorer` (WSL path `/mnt/c/Users/BCE-IT/repos/nasa_explorer`). Run Flutter and Git there; the separate WSL clone was removed 2026-12-09.
-**Latest verified state:** 2026-12-17, Windows copy, after Stage 3 Task 5: `dart format .` (clean after the Task 5 reformat), `flutter analyze` (No issues found), `flutter test` (+24: All tests passed). Last manual run: 2026-12-17 on the Android emulator (Medium Phone API 37), showing today's real APOD. Commit hash: see `git log`.
-**Current stage:** Stage 4 — Loading, success, error, empty, retry (not started). Stages 0 to 3 complete. Portable AI Instructions 3.0.2 (proposed), installed at `~/.claude/skills/portable-ai-instructions/` from the unmerged `feat/skill-first-v3.0.2` branch, loaded and version-matched 2026-12-14
-**Next exact task:** Write the Stage 4 plan
+**Latest verified state:** 2026-12-18, Windows copy, during Stage 4 Task 3 (uncommitted work saved as a WIP commit): `dart format .` (2 files reformatted: `lib/apod_loader.dart`, `test/apod_loader_test.dart`), `flutter analyze` (No issues found), `flutter test` (+27 -1: Some tests failed). The failing test is `Retry loads again and shows the APOD` (`test/apod_loader_test.dart:69`): no `CircularProgressIndicator` was found after tapping Retry. Last manual run: 2026-12-17 on the Android emulator (Medium Phone API 37), showing today's real APOD. Commit hash: see `git log`.
+**Current stage:** Stage 4 (Tasks 1 and 2 done, Task 3 in progress). Stages 0 to 3 complete. Portable AI Instructions 3.0.2 (proposed), installed at `~/.claude/skills/portable-ai-instructions/` from the unmerged `feat/skill-first-v3.0.2` branch, loaded and version-matched 2026-12-14
+**Next exact task:** Stage 4 Task 3: make the new apod_loader tests pass
 
 **Weekend schedule (agreed 2026-12-11):** two sessions a day, 2 to 3 hours apart. Each starts with a 5-minute recall of the previous session and ends with commit and push. If energy is low, swap the session for light review or skip it.
 
@@ -54,6 +54,22 @@ Mark a stage `[x]` only after it is verified. Add the commit hash in section 4. 
 - [ ] **Stage 8 — Production readiness.** Tests, error handling, security review, performance, final architecture review.
 
 ## 4. Verified checkpoints
+
+### Stage 4 — Task 3: error state and Retry (in progress, WIP commit)
+- Commit: "WIP: Task 3 error and Retry (tests failing)" (2026-12-18), changes `lib/apod_loader.dart` (`try` / `on DioException catch` / `catch`, `_retry()`, `_messageFor()`, error view with a Retry `FilledButton`) and `test/apod_loader_test.dart` (`noInternet` `DioException`, 2 new tests: error and Retry)
+- Verified by: `dart format .` (2 files reformatted), `flutter analyze` (No issues found), `flutter test` (+27 -1). Failing: `Retry loads again and shows the APOD` expects a spinner right after tapping Retry and finds none.
+- Not done yet: plan Step 5 (owner experiment: remove `if (!mounted) return;` from the error branch) and Step 6 (final commit)
+
+### Stage 4 — Task 2: `ApodLoader` loading and success
+- Commit: `3a283d2` Add Apploader with loading and success states (2026-12-18; "Apploader" is a typo for ApodLoader in the message), adds `lib/apod_loader.dart` and `test/apod_loader_test.dart`, plus a `docs/LEARNING_LOG.md` update
+- Verified by: the commit's tests passed at the time (no count recorded); on 2026-12-18 `flutter test` showed the 2 Task 2 tests passing alongside the new Task 3 work
+- Notes: `initState` starts `_load()` (no `setState` inside `initState`); `if (!mounted) return;` after `await`
+
+### Stage 4 — Task 1: Stage 4 plan and `FakeApodService`
+- Commit: `1f8f66c` Add Stage 4 plan and FakeApodService (2026-12-17), adds `docs/superpowers/plans/2026-12-17-stage-4-loading-states.md` and `test/fakes/fake_apod_service.dart`
+- Verified by: `flutter analyze` (No issues found), per plan Step 2; no test uses the fake until Task 2
+- Notes: the fake returns a list or throws, in order, and counts `calls`
+
 
 ### Stage 3 — Task 2: `htmlToText`
 - Commit: `11b609f` (2026-12-15), adds `lib/html_to_text.dart` and `test/html_to_text_test.dart`
@@ -126,7 +142,7 @@ Mark a stage `[x]` only after it is verified. Add the commit hash in section 4. 
 
 ## 5. Current working-tree state
 
-Windows copy, 2026-12-17: `main` clean after the Stage 3 completion commit, pushed to `origin/main`. WSL Git shows false changes on every file (CRLF vs LF); use Windows Git (`git.exe`). Only `env/example.json` exists in `env/`.
+Windows copy, 2026-12-18: `main` after the Stage 4 Task 3 WIP commit (one test failing), pushed to `origin/main`. WSL Git shows false changes on every file (CRLF vs LF); use Windows Git (`git.exe`). Only `env/example.json` exists in `env/`.
 
 ## 6. Known issues and open questions
 

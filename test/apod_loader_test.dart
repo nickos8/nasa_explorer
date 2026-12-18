@@ -1,3 +1,4 @@
+import 'package:dio/dio.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:nasa_explorer/apod_loader.dart';
@@ -5,16 +6,20 @@ import 'package:nasa_explorer/sample_apods.dart';
 
 import 'fakes/fake_apod_service.dart';
 
-// A shortcut: put ApodLoader on screen with the fake service we choose.
-// Every test in this file uses it, so we write it once.
+// Shows ApodLoader with the given fake service.
 Future<void> pumpLoader(WidgetTester tester, FakeApodService service) {
   return tester.pumpWidget(MaterialApp(home: ApodLoader(service: service)));
 }
 
+// A fake "no internet" error.
+final noInternet = DioException(
+  requestOptions: RequestOptions(),
+  type: DioExceptionType.connectionError,
+);
+
 void main() {
-  // TEST 1: right after the screen appears, it's LOADING.
+  // Frame 1: spinner.
   testWidgets('shows a spinner while loading', (tester) async {
-    // The fake will succeed, but we look BEFORE its answer arrives.
     await pumpLoader(
       tester,
       FakeApodService([
@@ -25,7 +30,7 @@ void main() {
     expect(find.byType(CircularProgressIndicator), findsOneWidget);
   });
 
-  // TEST 2: once the fake answers, the APOD replaces the spinner.
+  // Frame 2: data arrived, so the APOD replaces the spinner.
   testWidgets('shows the APOD when loading succeeds', (tester) async {
     await pumpLoader(
       tester,
@@ -33,12 +38,38 @@ void main() {
         [sampleImageApod],
       ]),
     );
-
-    // pump() = "draw the next frame". By now the fake's answer has arrived
-    // and setState has run, so this frame shows the APOD.
     await tester.pump();
 
     expect(find.byType(CircularProgressIndicator), findsNothing);
     expect(find.text(sampleImageApod.title), findsOneWidget);
+  });
+
+  // No internet: error message + Retry button.
+  testWidgets('shows an error and Retry when there is no internet', (
+    tester,
+  ) async {
+    await pumpLoader(tester, FakeApodService([noInternet]));
+    await tester.pump();
+
+    expect(find.textContaining("Couldn't reach NASA"), findsOneWidget);
+    expect(find.text('Retry'), findsOneWidget);
+  });
+
+  // Retry: error -> spinner -> APOD, with a 2nd call to the service.
+  testWidgets('Retry loads again and shows the APOD', (tester) async {
+    final service = FakeApodService([
+      noInternet, // call 1 fails
+      [sampleImageApod], // call 2 succeeds
+    ]);
+    await pumpLoader(tester, service);
+    await tester.pump(); // error screen
+
+    await tester.tap(find.text('Retry'));
+    await tester.pump(); // spinner
+    expect(find.byType(CircularProgressIndicator), findsOneWidget);
+
+    await tester.pump(); // APOD
+    expect(find.text(sampleImageApod.title), findsOneWidget);
+    expect(service.calls, 2);
   });
 }
