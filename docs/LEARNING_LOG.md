@@ -68,6 +68,29 @@ These are starting comparisons, to be checked during lessons. Each one breaks do
 - `var`, `final`, `const`: explained 2026-12-10; teach-back skipped by the owner's choice, so not yet checked. Ask the A/B/C/D prediction (reassign, change type, reassign `final`, `const DateTime.now()`) before Stage 2 uses `const` widgets.
 - Teaching note: a lesson that combined three new ideas did not land; one concept per step, with a plain-language analogy (the labelled-drawers cabinet), worked.
 
+## Mental models
+
+### Bloc flow: Event → Bloc → State → UI (2026-12-18)
+
+"Something happens → someone thinks → the situation changes → you see it."
+
+```text
+        ┌──────────── EVENT (tap Retry) ◄──────────┐
+        ▼                                           │
+   BLOC (does the work)                        UI (shows it, has buttons)
+        │                                           ▲
+        └──────────► STATE (new situation) ─────────┘
+```
+
+| Piece | Question it answers | Today in `lib/apod_loader.dart` (Stage 4) | Stage 5 file |
+|---|---|---|---|
+| Event | What just happened? | `initState` → `_load()` (screen opened); Retry tap → `_retry()` | `feed_event.dart` (`FeedRequested`, `FeedRetried`) |
+| Bloc | Given the event, do the work and decide the new state | `_load()`, `_retry()`, `_messageFor()` with `try`/`catch` | `feed_bloc.dart` |
+| State | What is the situation now? | `_loading`, `_error`, `_apods` | `feed_state.dart` (`FeedLoading`, `FeedError`, `FeedEmpty`, `FeedSuccess`) |
+| UI | Show the state | `build()` choosing spinner / error / empty / `ApodScreen` | stays in the screen (`BlocBuilder`) |
+
+`setState(...)` in Stage 4 becomes `emit(...)` in Stage 5: both mean "the situation changed, redraw". Order matters: the Bloc creates the State, so it is Event → Bloc → State → UI, and the UI fires the next Event.
+
 ## Concepts to learn by stage
 
 - Stage 1: variables and types, functions and named parameters, classes and constructors, List and Map, null safety, Future/async/await (skip parts the knowledge check shows are solid)
