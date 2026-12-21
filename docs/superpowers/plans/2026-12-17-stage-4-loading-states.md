@@ -129,7 +129,7 @@ Concepts: `try` / `catch`, `on DioException catch (e)` vs a plain `catch (_)`, `
 - `_retry()`: `setState(() { _loading = true; _error = null; })`, then `_load()`.
 - `build`, when `_error` is not null: a `Scaffold` with the same AppBar title as `ApodScreen` (`'Astronomy Picture of the Day'`) and a centered `Column`: `Text(_error!)`, a gap, and a `FilledButton` labelled `'Retry'` that calls `_retry`.
 
-- [ ] **Step 1: Add the failing tests** to `test/apod_loader_test.dart` (inside `main()`), plus this value above `main()`:
+- [x] **Step 1: Add the failing tests** to `test/apod_loader_test.dart` (inside `main()`), plus this value above `main()`:
 
 ```dart
 final noInternet = DioException(
@@ -162,11 +162,11 @@ final noInternet = DioException(
   });
 ```
 
-- [ ] **Step 2: Run them and see them fail.** Expected: FAIL; no Retry text (the error is not caught yet).
-- [ ] **Step 3: Add the error state and `_retry`** per the Interfaces block.
-- [ ] **Step 4: Run all checks.** Expected: all pass.
-- [ ] **Step 5: Owner experiment:** remove `if (!mounted) return;` from the error branch, run the tests (they still pass), and read why the check matters (leaving the screen while NASA is still answering). Restore it.
-- [ ] **Step 6: Commit (after owner approval):** `git commit -m "Add error state and Retry to ApodLoader"`
+- [x] **Step 2: Run them and see them fail.** Expected: FAIL; no Retry text (the error is not caught yet).
+- [x] **Step 3: Add the error state and `_retry`** per the Interfaces block.
+- [x] **Step 4: Run all checks.** Expected: all pass.
+- [x] **Step 5: Owner experiment:** remove `if (!mounted) return;` from the error branch, run the tests (they still pass), and read why the check matters (leaving the screen while NASA is still answering). Restore it.
+- [x] **Step 6: Commit (after owner approval):** `git commit -m "Add error state and Retry to ApodLoader"`
 
 ### Task 4: Empty state
 
@@ -179,7 +179,7 @@ Concepts: a list with nothing in it (`isEmpty`), why `apods.first` crashes on an
 **Interfaces:**
 - `build` order: loading → error → empty → success. When `_apods.isEmpty`: a `Scaffold` (same AppBar title) with a centered `Text('No pictures to show right now.')`.
 
-- [ ] **Step 1: Add the failing test**
+- [x] **Step 1: Add the failing test**
 
 ```dart
   testWidgets('shows a message when the feed is empty', (tester) async {
@@ -192,10 +192,10 @@ Concepts: a list with nothing in it (`isEmpty`), why `apods.first` crashes on an
 
 (Add `import 'package:nasa_explorer/apod.dart';` for `<Apod>[]`.)
 
-- [ ] **Step 2: Run it and see it fail.** Expected: FAIL with a `Bad state: No element` from `_apods.first`.
-- [ ] **Step 3: Add the empty state.**
-- [ ] **Step 4: Run all checks.** Expected: all pass.
-- [ ] **Step 5: Commit (after owner approval):** `git commit -m "Add empty state to ApodLoader"`
+- [x] **Step 2: Run it and see it fail.** Expected: FAIL with a `Bad state: No element` from `_apods.first`.
+- [x] **Step 3: Add the empty state.**
+- [x] **Step 4: Run all checks.** Expected: all pass.
+- [x] **Step 5: Commit (after owner approval):** `git commit -m "Add empty state to ApodLoader"`
 
 ### Task 5: Start the app at once
 
@@ -210,14 +210,14 @@ Concepts: why `main()` should not wait, `BaseOptions` with timeouts, passing a s
 - `MyApp({super.key, required ApodService service})`, `home: ApodLoader(service: service)`. `MyApp` no longer takes an `Apod`.
 - `test/widget_test.dart`: pumps `MyApp(service: FakeApodService([[sampleImageApod]]))`, then `await tester.pump();`, then expects the sample title.
 
-- [ ] **Step 1: Update `test/widget_test.dart`** per the Interfaces block.
-- [ ] **Step 2: Run it and see it fail.** Expected: FAIL; `MyApp` has no `service` parameter.
-- [ ] **Step 3: Rewrite `lib/main.dart`** per the Interfaces block.
-- [ ] **Step 4: Run all checks.** Expected: all pass.
-- [ ] **Step 5: Manual run:** `flutter run -d emulator-5554`. Expected: a spinner briefly, then today's APOD.
-- [ ] **Step 6: Offline check again:** Airplane mode on, press `R`. Expected: the spinner, then (within about 10 seconds) "Couldn't reach NASA..." and Retry. Airplane mode off, tap Retry. Expected: the spinner, then today's APOD.
-- [ ] **Step 7: Close Stage 4 in the docs.** `docs/PROJECT_MEMORY.md`: tick Stage 4, add checkpoints, move the offline problem from Known issues to the Stage 4 checkpoint as fixed, set the next task to the Stage 5 plan (Bloc). `docs/LEARNING_LOG.md`: record the concepts from Tasks 1 to 5.
-- [ ] **Step 8: Commit (after owner approval)**
+- [x] **Step 1: Update `test/widget_test.dart`** per the Interfaces block.
+- [x] **Step 2: Run it and see it fail.** Expected: FAIL; `MyApp` has no `service` parameter.
+- [x] **Step 3: Rewrite `lib/main.dart`** per the Interfaces block.
+- [x] **Step 4: Run all checks.** Expected: all pass.
+- [x] **Step 5: Manual run:** `flutter run -d emulator-5554`. Expected: a spinner briefly, then today's APOD.
+- [x] **Step 6: Offline check again:** Airplane mode on, press `R`. Expected: the spinner, then (within about 10 seconds) "Couldn't reach NASA..." and Retry. Airplane mode off, tap Retry. Expected: the spinner, then today's APOD.
+- [x] **Step 7: Close Stage 4 in the docs.** `docs/PROJECT_MEMORY.md`: tick Stage 4, add checkpoints, move the offline problem from Known issues to the Stage 4 checkpoint as fixed, set the next task to the Stage 5 plan (Bloc). `docs/LEARNING_LOG.md`: record the concepts from Tasks 1 to 5.
+- [x] **Step 8: Commit (after owner approval)**
 
 ```
 git add lib test docs
