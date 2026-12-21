@@ -104,6 +104,14 @@ class _ApodLoaderState extends State<ApodLoader> {
       );
     }
 
+    // Empty: NASA answered, but with no entries.
+    if (_apods.isEmpty) {
+      return Scaffold(
+        appBar: AppBar(title: const Text('Astronomy Picture of the Day')),
+        body: const Center(child: Text('No pictures to show right now.')),
+      );
+    }
+
     // Success: newest APOD.
     return ApodScreen(apod: _apods.first);
   }

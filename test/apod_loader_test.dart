@@ -3,6 +3,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:nasa_explorer/apod_loader.dart';
 import 'package:nasa_explorer/sample_apods.dart';
+import 'package:nasa_explorer/apod.dart';
 
 import 'fakes/fake_apod_service.dart';
 
@@ -69,5 +70,13 @@ void main() {
 
     expect(find.text(sampleImageApod.title), findsOneWidget);
     expect(service.calls, 2); // Retry called the service again
+  });
+
+  // Empty: NASA answered with no entries -> a calm message, no crash.
+  testWidgets('shows a message when the feed is empty', (tester) async {
+    await pumpLoader(tester, FakeApodService([<Apod>[]])); // fake returns []
+    await tester.pump();
+
+    expect(find.textContaining('No pictures to show'), findsOneWidget);
   });
 }
