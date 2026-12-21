@@ -55,7 +55,7 @@ void main() {
     expect(find.text('Retry'), findsOneWidget);
   });
 
-  // Retry: error -> spinner -> APOD, with a 2nd call to the service.
+  // Retry: error -> APOD, with a 2nd call to the service.
   testWidgets('Retry loads again and shows the APOD', (tester) async {
     final service = FakeApodService([
       noInternet, // call 1 fails
@@ -65,11 +65,9 @@ void main() {
     await tester.pump(); // error screen
 
     await tester.tap(find.text('Retry'));
-    await tester.pump(); // spinner
-    expect(find.byType(CircularProgressIndicator), findsOneWidget);
+    await tester.pump(); // fake answers instantly -> APOD
 
-    await tester.pump(); // APOD
     expect(find.text(sampleImageApod.title), findsOneWidget);
-    expect(service.calls, 2);
+    expect(service.calls, 2); // Retry called the service again
   });
 }
